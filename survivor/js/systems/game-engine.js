@@ -6,7 +6,7 @@ export const activeTribes=g=>g.tribes.filter(t=>playersOnTribe(g,t.id).length);
 export function startSeason(s){
  const tribes=s.teams.slice(0,+s.settings.tribes).map(t=>({id:t.id,name:t.name,color:t.color1||t.color||"#55735a"}));
  const cast=s.cast.map(p=>({...p,stats:[...(p.stats||[5,5,5,5,5,5,5])],status:"active"}));
- s.game={episode:1,stage:"contestants",seasonTitle:s.settings.title||"Survivor",logo:s.settings.logo||"",tribes,cast,alliances:s.alliances.map((a,i)=>({...a,id:"a"+i})),mergeAt:+s.settings.mergeAt,merged:false,challenge:null,eventTribes:[],eventIndex:0,losers:[],tribalIndex:0,tribal:null,history:[],winner:null};
+ s.game={episode:1,stage:"contestants",seasonTitle:s.settings.title||"Survivor",logo:s.settings.logo||"",tribes,cast,alliances:s.alliances.map((a,i)=>({...a,id:"a"+i,status:a.status||"Solid",strength:a.strength||"Moderate",leaderId:a.leaderId||null,secret:!!a.secret,enemyAllianceIds:[...(a.enemyAllianceIds||[])]})),mergeAt:+s.settings.mergeAt,merged:false,challenge:null,eventTribes:[],eventIndex:0,losers:[],tribalIndex:0,tribal:null,history:[],winner:null};
  prepare(s);
 }
 function prepare(s){
@@ -45,18 +45,42 @@ export function generateEvents(s,tribeId){
  const g=s.game,ps=playersOnTribe(g,tribeId),entry=g.eventTribes.find(x=>x.tribeId===tribeId);if(!entry||entry.events.length)return;
  const count=Math.min(3,Math.max(1,Math.ceil(ps.length/5)));
  for(let i=0;i<count;i++){const e=pick(eventTypes),p=pick(ps),q=pick(ps.filter(x=>x.id!==p.id));entry.events.push({category:e[0],title:e[1],description:e[2],actor:p.id});if(e[3]==="rel"&&q){const key=[p.id,q.id].sort().join("|"),order=["Enemies","Rivals","Distant","Neutral","Friendly","Close allies","Best friends"],idx=order.indexOf(s.relationships[key]||"Neutral");s.relationships[key]=order[Math.max(0,Math.min(6,idx+e[4]))]}else{const ix={social:3,intuition:6,strategy:2,endurance:1}[e[3]];if(ix!==undefined)p.stats[ix]=Math.max(1,Math.min(10,(+p.stats[ix]||5)+e[4]))}}
+ if(ps.length>=3&&Math.random()<.27){
+  const eligible=ps.filter(p=>!g.alliances.some(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"));
+  if(eligible.length>=2){
+   const size=Math.random()<.55?2:Math.min(eligible.length,Math.random()<.5?3:Math.max(2,Math.ceil(eligible.length*.55)));
+   const members=eligible.slice().sort(()=>Math.random()-.5).slice(0,size);
+   const rival=g.alliances.find(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&a.status!=="Dissolved");
+   const counter=!!rival&&Math.random()<.28,secret=Math.random()<.3;
+   const kind=size===2?"Duo":size>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
+   const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)))[0];
+   const alliance={id:"a"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:kind==="Duo"?members.map(p=>p.name.split(" ")[0]).join(" & "):"The "+pick(["Inner Circle","Numbers Game","Final Four","Quiet Majority","New Order","Three's Company"]),members:members.map(p=>p.id),strengths:Object.fromEntries(members.map(p=>[p.id,"Strong"])),status:"Forming",strength:size>=Math.ceil(ps.length*.5)?"Strong":"Moderate",leaderId:leader.id,secret,type:counter?"Counter-alliance":kind,enemyAllianceIds:counter?[rival.id]:[],formedEpisode:g.episode};
+   g.alliances.push(alliance);if(counter){rival.enemyAllianceIds=rival.enemyAllianceIds||[];rival.enemyAllianceIds.push(alliance.id)}
+   entry.events.push({category:"Alliance",title:secret?"A secret alliance forms":counter?"A counter-alliance forms":"A new alliance forms",description:members.map(p=>p.name.split(" ")[0]).join(", ")+(secret?" quietly form a secret "+kind.toLowerCase()+".":counter?" band together to challenge "+(rival.name||"a rival alliance")+".":" agree to work together as a "+kind.toLowerCase()+".")+" Members are already discussing how to protect their numbers.",allianceId:alliance.id});
+  }
+ }
  entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
 }
 function createTribal(s){
  const g=s.game,id=g.losers[g.tribalIndex];if(!id){finishEpisode(s);return}
  const ps=playersOnTribe(g,id),immune=g.challenge?.individual?g.challenge.winner:null,eligible=ps.filter(p=>p.id!==immune);
- if(eligible.length<=1){const sole=eligible[0];if(sole){sole.status='eliminated';g.history.push({episode:g.episode,type:'Elimination',playerId:sole.id,tribeId:id});}g.tribalIndex++;g.tribal=null;if(g.tribalIndex<g.losers.length)createTribal(s);else finishEpisode(s);return}
- const groups=g.alliances.map(a=>({a,m:ps.filter(p=>(a.members||[]).includes(p.id))})).filter(x=>x.m.length>=2),big=groups.sort((a,b)=>b.m.length-a.m.length)[0],outsiders=eligible.filter(p=>!big?.m.some(x=>x.id===p.id)),defaultTarget=pick(outsiders.length?outsiders:eligible);
- const votes=ps.flatMap(v=>{const options=eligible.filter(p=>p.id!==v.id);if(!options.length)return [];const group=groups.find(x=>x.m.some(p=>p.id===v.id));let target=defaultTarget;if(!options.some(p=>p.id===target.id))target=pick(options);if(group&&Math.random()<.76){const shared=options.filter(p=>!group.m.some(x=>x.id===p.id));target=shared.includes(defaultTarget)?defaultTarget:pick(shared.length?shared:options)}else if(Math.random()<.35){const enemies=options.filter(p=>rel(s,v,p)<0);if(enemies.length)target=pick(enemies)}if(!target||target.id===v.id)target=pick(options);return target?[{voterId:v.id,targetId:target.id}]:[]}).sort(()=>Math.random()-.5);
+ if(eligible.length<=1){const sole=eligible[0];if(sole){sole.status="eliminated";g.history.push({episode:g.episode,type:"Elimination",playerId:sole.id,tribeId:id});}g.tribalIndex++;g.tribal=null;if(g.tribalIndex<g.losers.length)createTribal(s);else finishEpisode(s);return}
+ const groups=g.alliances.map(a=>({a,m:ps.filter(p=>(a.members||[]).includes(p.id)),strength:a.strength||"Moderate"})).filter(x=>x.m.length>=2&&x.a.status!=="Dissolved");
+ const pickTarget=(options,voter,exclude=[])=>{let pool=options.filter(p=>!exclude.includes(p.id));if(!pool.length)pool=options;const enemies=voter?pool.filter(p=>rel(s,voter,p)<0):[];if(enemies.length&&Math.random()<.48)pool=enemies;return pick(pool)};
+ const plans=[];
+ groups.forEach(group=>{const members=group.m.filter(p=>eligible.includes(p));if(members.length<2)return;const outsiders=eligible.filter(p=>!members.includes(p));let target;if(outsiders.length&&Math.random()<.78)target=pickTarget(outsiders,members[0]);else if(Math.random()<.2)target=pick(members);else target=pickTarget(eligible,members[0]);if(target)plans.push({alliance:group.a,memberIds:members.map(p=>p.id),targetId:target.id})});
+ const planByVoter=new Map();plans.forEach(plan=>plan.memberIds.forEach(id=>planByVoter.set(id,plan)));
+ const defaultTarget=pickTarget(eligible,null);
+ const votes=ps.flatMap(v=>{const options=eligible.filter(p=>p.id!==v.id);if(!options.length)return [];const own=groups.filter(x=>x.m.some(p=>p.id===v.id)).sort((a,b)=>b.m.length-a.m.length)[0];let target=defaultTarget;
+ if(own){const plan=planByVoter.get(v.id),loyalty={"Weak":.48,"Moderate":.67,"Strong":.82,"Core":.9}[own.strength]||.67;if(plan&&Math.random()<loyalty)target=eligible.find(p=>p.id===plan.targetId)||pickTarget(options,v);else if(plan)target=pickTarget(options,v,[plan.targetId]);if(!target||target.id===v.id||!options.includes(target))target=pickTarget(options,v)}
+ else if(Math.random()<.4){const friend=groups.find(x=>x.m.some(p=>rel(s,v,p)>0));const plan=friend&&planByVoter.get(friend.m[0].id);if(plan)target=eligible.find(p=>p.id===plan.targetId)||target}
+ if(!target||target.id===v.id)target=pick(options);return [{voterId:v.id,targetId:target.id}] }).sort(()=>Math.random()-.5);
+ const dominant=groups.slice().sort((a,b)=>b.m.length-a.m.length)[0];
+ if(dominant&&dominant.m.length>=Math.ceil(ps.length*.55)&&Math.random()<.16){const targets=eligible.filter(p=>!dominant.m.includes(p));if(targets.length>=2){const splitTarget=pick(targets);dominant.m.slice(0,Math.max(1,Math.floor(dominant.m.length/3))).forEach(member=>{const ballot=votes.find(x=>x.voterId===member.id);if(ballot)ballot.targetId=splitTarget.id})}}
  const counts={};votes.forEach(v=>counts[v.targetId]=(counts[v.targetId]||0)+1);
- const plans=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([targetId])=>{const ids=votes.filter(v=>v.targetId===targetId).map(v=>v.voterId),a=g.alliances.find(x=>ids.filter(id=>(x.members||[]).includes(id)).length>=2),lead=ps.filter(p=>ids.includes(p.id)).sort((x,y)=>(+y.stats[2]||5)-(+x.stats[2]||5))[0];return {targetId,voters:ids,allianceId:a?.id||null,leaderId:lead?.id,reason:a?"The alliance wants to keep its numbers and remove an outsider.":"Personal tension or strategic threat has made this castaway a target."}});
- const swing=ps.filter(p=>g.alliances.filter(a=>(a.members||[]).includes(p.id)).length!==1||Math.random()<.2).slice(0,4).map(p=>{const ties=g.alliances.filter(a=>(a.members||[]).includes(p.id)).length,friend=ps.find(q=>q.id!==p.id&&rel(s,p,q)>0);const note=ties>1?"They are playing multiple sides and their loyalties may be split.":ties===0&&friend?"They are not in an alliance, but appear to be leaning toward "+(friend.name||"this ally")+" because of their relationship.":"Their vote may be a swing because they are not fully locked into one plan.";return {playerId:p.id,note}});
- g.tribal={tribeId:id,votes,counts,revealed:0,plans,swing};g.stage="tribal";
+ const plansOut=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([targetId])=>{const ids=votes.filter(v=>v.targetId===targetId).map(v=>v.voterId),alliance=groups.find(x=>ids.filter(id=>x.m.some(p=>p.id===id)).length>=2)?.a,leader=ps.filter(p=>ids.includes(p.id)).sort((x,y)=>(+y.stats[2]||5)-(+x.stats[2]||5))[0];return {targetId,voters:ids,allianceId:alliance?.id||null,leaderId:leader?.id,reason:alliance?"Alliance members coordinated, although not every member necessarily followed.":"Independent votes, shifting loyalties, or a split plan shaped this target."}});
+ const swing=ps.filter(p=>groups.filter(a=>a.m.some(x=>x.id===p.id)).length!==1||Math.random()<.2).slice(0,4).map(p=>({playerId:p.id,note:groups.filter(a=>a.m.some(x=>x.id===p.id)).length>1?"They are connected to multiple groups and could swing between plans.":groups.some(a=>a.m.some(x=>rel(s,p,x)>0))?"They may be influenced by personal bonds outside their alliance.":"Their vote is not firmly committed and could shift."}));
+ g.tribal={tribeId:id,votes,counts,revealed:0,plans:plansOut,swing};g.stage="tribal";
 }
 function finaleScore(p){return (+p.stats[2]||5)*1.3+(+p.stats[3]||5)*1.4+(+p.stats[6]||5)*.8+(+p.stats[5]||5)*.25}
 function beginFinale(s){
