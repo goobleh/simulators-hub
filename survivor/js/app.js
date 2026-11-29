@@ -13,11 +13,11 @@ import {randomizeTeams} from "./systems/team-assignment.js";
 import {openRelationshipMenu} from "./systems/relationship-system.js";
 import {setActiveNavigation} from "./navigation.js";
 let page="setup";
-function render(){
+function render(scrollTop=true){
  ensureData();save();setActiveNavigation(page);
  const episodeCount=()=>getEpisodeCount(state),episodePhase=(i)=>getEpisodePhase(state,i);
  const pages={setup:()=>renderSetup({state,heading,field,esc,rangeField}),timeline:()=>renderTimeline({state,heading,esc,twistDefs,episodeCount,episodePhase}),cast:()=>renderCast({state,heading,esc,displayName,ARCHETYPES}),teams:()=>renderTeams({state,heading,esc,displayName,safeColor}),relationships:()=>renderRelationships({state,heading,esc,displayName,RELATIONSHIPS,relColor}),game:()=>renderGame({state})};
- document.getElementById("page-content").innerHTML=pages[page]();window.scrollTo(0,0);
+ document.getElementById("page-content").innerHTML=pages[page]();if(scrollTop)window.scrollTo(0,0);
 }
 function openUrlDialog(target){
  document.querySelector(".url-backdrop")?.remove();
@@ -30,7 +30,7 @@ function applyUrl(target,value){
  if(target==="logo")state.settings.logo=value;
  else if(target.startsWith("player-"))state.cast[+target.split("-")[1]].image=value;
  else if(target.startsWith("team-"))state.teams[+target.split("-")[1]].icon=value;
- save();document.querySelector(".url-backdrop")?.remove();render();
+ save();document.querySelector(".url-backdrop")?.remove();render(false);
 }
 document.addEventListener("dragstart",e=>{const chip=e.target.closest("[data-drag-player]");if(!chip)return;e.dataTransfer.setData("text/plain",chip.dataset.dragPlayer);e.dataTransfer.effectAllowed="move";chip.classList.add("dragging")});
 document.addEventListener("dragend",e=>{e.target.closest("[data-drag-player]")?.classList.remove("dragging");document.querySelectorAll(".manual-team-drop.drag-over,.manual-unassigned-drop.drag-over").forEach(x=>x.classList.remove("drag-over"))});
@@ -39,14 +39,14 @@ document.addEventListener("dragleave",e=>{const drop=e.target.closest("[data-dro
 document.addEventListener("drop",e=>{const drop=e.target.closest("[data-drop-team]");if(!drop||!state.manualEditing||state.assignment!=="manual")return;e.preventDefault();drop.classList.remove("drag-over");const i=Number(e.dataTransfer.getData("text/plain"));if(!Number.isInteger(i)||!state.cast[i])return;state.cast[i].team=drop.dataset.dropTeam||"";save();render()});
 document.addEventListener("click",e=>{
  const launch=e.target.closest("[data-launch-season]");if(launch){if(state.cast.filter(p=>p.name.trim()).length<2){alert("Add at least two named castaways before launching the season.");return}startSeason(state);page="game";render();return}
- const gameBack=e.target.closest("[data-game-back]");if(gameBack){const g=state.game;const back={contestants:"setup",tribes:"contestants",immunity:"tribes",events:"immunity",tribal:"events",votes:"tribal",finalists:"rankings",questioning:"finalists",speeches:"questioning",juryvotes:"speeches",winner:"juryvotes",rankings:"winner"};if(g.stage==="tribal"&&g.tribal?.revealed>0)g.tribal.revealed=0;if(g.stage==="votes")g.stage="tribal";else if(g.stage==="tribal"&&g.tribalIndex>0){g.tribalIndex--;g.tribal=null;g.stage="events"}else g.stage=back[g.stage]||"contestants";if(g.stage==="setup"){page="teams";state.game=null}else page="game";save();render();return}const gameNext=e.target.closest("[data-game-next]");if(gameNext){advance(state);save();render();return}
+ const gameBack=e.target.closest("[data-game-back]");if(gameBack){const g=state.game;const back={contestants:"setup",tribes:"contestants",immunity:"tribes",events:"immunity",tribal:"events",votes:"tribal",finalists:"rankings",questioning:"finalists",speeches:"questioning",juryvotes:"speeches",winner:"juryvotes",rankings:"winner"};if(g.stage==="tribal"&&g.tribal?.revealed>0)g.tribal.revealed=0;if(g.stage==="votes")g.stage="tribal";else if(g.stage==="tribal"&&g.tribalIndex>0){g.tribalIndex--;g.tribal=null;g.stage="events"}else g.stage=back[g.stage]||"contestants";if(g.stage==="setup"){page="teams";state.game=null}else page="game";save();render();return}const gameNext=e.target.closest("[data-game-next]");if(gameNext){const before=state.game?.stage;advance(state);save();render(before===state.game?.stage&&(before==="tribal"||before==="juryvotes")?false:true);return}
  const clearAll=e.target.closest("[data-clear-all]");
  if(clearAll){if(confirm("Clear the entire season setup, cast, teams, timeline, relationships and alliances?")){resetSeason();randomizeTeams(state);page="setup";render()}return}
  if(e.target.closest("[data-url-close]")){document.querySelector(".url-backdrop")?.remove();return}
  const urlSave=e.target.closest("[data-url-save]");if(urlSave){applyUrl(urlSave.dataset.urlSave,document.getElementById("image-url-value").value.trim());return}
  const urlRemove=e.target.closest("[data-url-remove]");if(urlRemove){applyUrl(urlRemove.dataset.urlRemove,"");return}
  const urlOpen=e.target.closest("[data-url-modal]");if(urlOpen){openUrlDialog(urlOpen.dataset.urlModal);return}
- const nick=e.target.closest("[data-nickname-toggle]");if(nick){const i=+nick.dataset.nicknameToggle;state.cast[i].nicknameOn=!state.cast[i].nicknameOn;render();return}
+ const nick=e.target.closest("[data-nickname-toggle]");if(nick){const i=+nick.dataset.nicknameToggle;state.cast[i].nicknameOn=!state.cast[i].nicknameOn;render(false);return}
  const label=e.target.closest("[data-label-toggle]");if(label){const i=+label.dataset.labelToggle;state.teams[i].labelEdit=!state.teams[i].labelEdit;render();return}
  const nav=e.target.closest("[data-page]");if(nav){page=nav.dataset.page;render();return}
  const go=e.target.closest("[data-go]");if(go){page=go.dataset.go;render();return}
@@ -70,7 +70,7 @@ document.addEventListener("change",e=>{
  if(el.dataset.settingCheck){state.settings[el.dataset.settingCheck]=el.checked;save();return}
  if(el.dataset.episode!==undefined){state.timeline[+el.dataset.episode][el.dataset.key]=el.value;save();return}
  if(el.dataset.jointSafe!==undefined){state.timeline[+el.dataset.jointSafe].jointSafe=Math.max(0,Number(el.value)||0);save();return}
- if(el.dataset.player!==undefined){const p=state.cast[+el.dataset.player],k=el.dataset.key;p[k]=el.value;if(k==="archetype"){const a=ARCHETYPES.find(x=>x.name===p.archetype)||ARCHETYPES[0];p.class=a.class;p.stats=[...a.stats]}render();return}
+ if(el.dataset.player!==undefined){const p=state.cast[+el.dataset.player],k=el.dataset.key;p[k]=el.value;if(k==="archetype"){const a=ARCHETYPES.find(x=>x.name===p.archetype)||ARCHETYPES[0];p.class=a.class;p.stats=[...a.stats]}save();render(false);return}
  if(el.dataset.statPlayer!==undefined){const p=state.cast[+el.dataset.statPlayer];p.stats=p.stats||[5,5,5,5,5,5,5];p.stats[+el.dataset.statIndex]=Number(el.value);const out=document.getElementById("stat-value-"+el.dataset.statPlayer+"-"+el.dataset.statIndex);if(out)out.textContent=el.value;save();return}
  if(el.dataset.team!==undefined){const t=state.teams[+el.dataset.team],k=el.dataset.key;t[k]=el.value;if(k==="name"||k==="label")render();else save();return}
  if(el.dataset.teamColour!==undefined){const t=state.teams[+el.dataset.team];if(!t)return;t[el.dataset.colourPart]=el.value;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render();return}
