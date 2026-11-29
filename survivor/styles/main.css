@@ -882,3 +882,4 @@ input[type="range"]::-moz-range-thumb,.range-line input[type="range"]::-moz-rang
 .history-left,.history-dissolved{background:#632d38;color:#ffbac6}
 .history-out{background:#3b3b3b;color:#ccc}
 .history-eliminated{background:#542929;color:#f2b2b2}
+.ranking-everyone{background:#151515!important;border-color:#333!important}
