@@ -1184,3 +1184,12 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 /* Tribe overview rival labels sit inline after member count and average strength. */
 .game-alliance-details .game-alliance-enemies{margin-top:0!important;text-align:left!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important;}
 .game-alliance-details{align-items:center!important;row-gap:0!important;}
+
+/* FINAL TRIBAL COUNCIL only: distinguish finalist portraits from the smaller jury roster. */
+.game-tribe-panel.finalist-group .game-portrait{width:100%!important;max-width:190px!important;}
+.game-tribe-panel.finalist-group .game-portrait-grid{grid-template-columns:repeat(auto-fill,minmax(140px,190px))!important;gap:22px!important;}
+.game-tribe-panel.finalist-group .game-portrait img,.game-tribe-panel.finalist-group .game-avatar-placeholder{width:100%!important;aspect-ratio:1/1!important;object-fit:cover!important;}
+.game-tribe-panel.jury-group{background:rgba(27,27,42,.94)!important;border:1px solid rgba(172,174,230,.22)!important;border-radius:10px!important;padding:18px 20px!important;}
+.game-tribe-panel.jury-group .game-panel-head h2{color:#c5c8ff!important;-webkit-text-fill-color:#c5c8ff!important;}
+.game-tribe-panel.jury-group .game-portrait{width:100%!important;max-width:82px!important;}
+.game-tribe-panel.jury-group .game-portrait-grid{grid-template-columns:repeat(auto-fill,minmax(68px,82px))!important;gap:12px!important;}
