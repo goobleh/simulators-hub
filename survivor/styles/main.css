@@ -777,3 +777,9 @@ input[type=range]::-moz-range-thumb{background:#e6e6e6!important}
 .team-preview-roster .team-player img{width:42px!important;height:42px!important;object-fit:contain!important;object-position:center!important;display:block!important}
 .final-ranking img,.final-ranking .game-avatar-placeholder{object-fit:contain!important;object-position:center!important}
 @media(max-width:600px){.game-events-panel .game-event-list{grid-template-columns:1fr!important}.game-panel,.game-tribe-panel{padding:16px!important}}
+
+/* Season setup ranges mirror the cast-stat slider hardware and neutral palette */
+.range-line input[type=range]{width:100%!important;height:5px!important;margin:3px 0!important;appearance:none!important;-webkit-appearance:none!important;background:#3a3a3a!important;accent-color:#ddd!important;cursor:pointer!important;border:0!important;border-radius:0!important}
+.range-line input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;width:13px!important;height:13px!important;border-radius:50%!important;background:#e6e6e6!important;border:2px solid #080b09!important;box-shadow:0 0 0 1px #777!important}
+.range-line input[type=range]::-moz-range-thumb{width:11px!important;height:11px!important;border-radius:50%!important;background:#e6e6e6!important;border:2px solid #080b09!important;box-shadow:0 0 0 1px #777!important}
+.range-line input[type=range]::-moz-range-track{height:5px!important;background:#3a3a3a!important;border:0!important;border-radius:0!important}
