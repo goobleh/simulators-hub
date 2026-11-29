@@ -48,18 +48,37 @@ export function generateEvents(s,tribeId){
  const g=s.game,ps=playersOnTribe(g,tribeId),entry=g.eventTribes.find(x=>x.tribeId===tribeId);if(!entry||entry.events.length)return;
  const count=Math.min(3,Math.max(1,Math.ceil(ps.length/5)));
  for(let i=0;i<count;i++){const e=pick(eventTypes),p=pick(ps),q=pick(ps.filter(x=>x.id!==p.id));entry.events.push({category:e[0],title:e[1],description:e[2],actor:p.id});if(e[3]==="rel"&&q){const key=[p.id,q.id].sort().join("|"),order=["Enemies","Rivals","Distant","Neutral","Friendly","Close allies","Best friends"],idx=order.indexOf(s.relationships[key]||"Neutral");s.relationships[key]=order[Math.max(0,Math.min(6,idx+e[4]))]}else{const ix={social:3,intuition:6,strategy:2,endurance:1}[e[3]];if(ix!==undefined)p.stats[ix]=Math.max(1,Math.min(10,(+p.stats[ix]||5)+e[4]))}}
- if(ps.length>=3&&Math.random()<.27){
-  const eligible=ps.filter(p=>!g.alliances.some(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"));
-  if(eligible.length>=2){
-   const size=Math.random()<.55?2:Math.min(eligible.length,Math.random()<.5?3:Math.max(2,Math.ceil(eligible.length*.55)));
-   const seed=pick(eligible),pool=eligible.filter(p=>p.id!==seed.id).sort((a,b)=>{const score=p=>rel(s,seed,p)*2.2+(+p.stats[3]||5)*.15+(+p.stats[2]||5)*.1+Math.random();return score(b)-score(a)}),members=[seed,...pool.slice(0,size-1)];
-   const rival=g.alliances.find(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&a.status!=="Dissolved");
-   const counter=!!rival&&Math.random()<.28,secret=Math.random()<.3;
-   const kind=size===2?"Duo":size>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
-   const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)))[0];
-   const loyalty=Object.fromEntries(members.map(p=>[p.id,Math.max(35,Math.min(95,Math.round(62+members.filter(q=>q.id!==p.id).reduce((n,q)=>n+rel(s,p,q),0)*7+(+p.stats[3]||5)*2)))]));
-   const alliance={id:"a"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:kind==="Duo"?members.map(p=>p.name.split(" ")[0]).join(" & "):"The "+pick(["Inner Circle","Numbers Game","Final Four","Quiet Majority","New Order","Three's Company"]),members:members.map(p=>p.id),strengths:Object.fromEntries(members.map(p=>[p.id,"Strong"])),status:"Forming",strength:size>=Math.ceil(ps.length*.5)?"Strong":"Moderate",leaderId:size<=2?null:Math.random()<.32?null:leader.id,secret,type:counter?"Counter-alliance":kind,enemyAllianceIds:counter?[rival.id]:[],formedEpisode:g.episode,loyalty,betrayals:[],decisionHistory:[]};
-   g.alliances.push(alliance);alliance.everMembers=[...alliance.members];if(counter){rival.enemyAllianceIds=rival.enemyAllianceIds||[];rival.enemyAllianceIds.push(alliance.id)}
+ if(ps.length>=3&&Math.random()<.38){
+  // Alliances are formed through trust, strategic compatibility and shared positioning—not a random membership roll.
+  const existing= g.alliances.filter(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&(a.members||[]).filter(id=>ps.some(p=>p.id===id)).length>=2);
+  const seedPool=ps.filter(p=>(g.alliances.filter(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded").length<2);
+  if(seedPool.length>=2){
+   const seed=pick(seedPool),seedAlliances=g.alliances.filter(a=>(a.members||[]).includes(seed.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded");
+   const candidates=seedPool.filter(p=>p.id!==seed.id).map(p=>{
+    const sharedThreat= Math.max(0,(+seed.stats[5]||5)-(+p.stats[5]||5));
+    const friendship=rel(s,seed,p);
+    const compatibility=(+p.stats[3]||5)*.22+(+p.stats[2]||5)*.18+(+p.stats[4]||5)*.12;
+    const overlap=g.alliances.filter(a=>(a.members||[]).includes(seed.id)&&(a.members||[]).includes(p.id)&&a.status!=="Dissolved").length;
+    return {p,score:friendship*2.8+compatibility+sharedThreat*.18+Math.random()*2.5-overlap*4};
+   }).sort((a,b)=>b.score-a.score);
+   const recruitPool=candidates.filter(x=>x.score>-1.5);
+   if(recruitPool.length){
+    const size=Math.min(recruitPool.length+1,Math.random()<.48?2:Math.random()<.72?3:Math.max(2,Math.ceil(ps.length*.52)));
+    const members=[seed,...recruitPool.slice(0,size-1).map(x=>x.p)];
+    const duplicate=g.alliances.some(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&a.members.length===members.length&&a.members.every(id=>members.some(p=>p.id===id)));
+    if(!duplicate){
+     const rival=existing.find(a=>(a.members||[]).some(id=>members.some(p=>p.id===id)&&!members.some(p=>p.id===id&&a.members.includes(id))));
+     const counter=!!rival&&Math.random()<.38,secret=Math.random()<.32;
+     const kind=members.length===2?"Duo":members.length>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
+     const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5)+(+b.stats[6]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)+(+a.stats[6]||5)))[0];
+     const loyalty=Object.fromEntries(members.map(p=>[p.id,Math.max(25,Math.min(95,Math.round(58+members.filter(q=>q.id!==p.id).reduce((n,q)=>n+rel(s,p,q),0)*9+(+p.stats[3]||5)*2+(+p.stats[4]||5))))]));
+     const sharedTarget=ps.filter(p=>!members.includes(p)).sort((a,b)=>((+b.stats[5]||5)-(+a.stats[5]||5)))[0];
+     const alliance={id:"a"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:kind==="Duo"?members.map(p=>p.name.split(" ")[0]).join(" & "):"The "+pick(["Inner Circle","Numbers Game","Final Four","Quiet Majority","New Order","Three's Company","Majority Rules"]),members:members.map(p=>p.id),strengths:Object.fromEntries(members.map(p=>[p.id,loyalty[p.id]>=78?"Core":"Strong"])),status:"Forming",strength:members.length>=Math.ceil(ps.length*.5)?"Strong":"Moderate",leaderId:members.length<=2?null:Math.random()<.24?null:leader.id,secret,type:counter?"Counter-alliance":kind,enemyAllianceIds:counter?[rival.id]:[],formedEpisode:g.episode,loyalty,betrayals:[],decisionHistory:[{episode:g.episode,type:"Formed",reason:members.some(p=>rel(s,seed,p)>=2)?"Built around close relationships":"Formed for shared strategic positioning",targetId:sharedTarget?.id||null}]};
+     g.alliances.push(alliance);alliance.everMembers=[...alliance.members];
+     if(counter){rival.enemyAllianceIds=rival.enemyAllianceIds||[];if(!rival.enemyAllianceIds.includes(alliance.id))rival.enemyAllianceIds.push(alliance.id)}
+     // A player can maintain overlapping connections, but cannot belong to more than two formal groups.
+    }
+   }
   }
  }
  const localAlliances=g.alliances.filter(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&a.status!=="Dissolved");
@@ -89,6 +108,7 @@ function createTribal(s){
  if(!target||target.id===v.id)target=pick(options);return [{voterId:v.id,targetId:target.id}] }).sort(()=>Math.random()-.5);
  const dominant=groups.slice().sort((a,b)=>b.m.length-a.m.length)[0];
  if(dominant&&dominant.m.length>=Math.ceil(ps.length*.55)&&Math.random()<.16){const targets=eligible.filter(p=>!dominant.m.includes(p));if(targets.length>=2){const splitTarget=pick(targets);dominant.m.slice(0,Math.max(1,Math.floor(dominant.m.length/3))).forEach(member=>{const ballot=votes.find(x=>x.voterId===member.id);if(ballot)ballot.targetId=splitTarget.id})}}
+ groups.forEach(group=>{const plan=plans.find(x=>x.alliance===group.a);if(!plan)return;group.a.decisionHistory=group.a.decisionHistory||[];group.a.decisionHistory.push({episode:g.episode,targetId:plan.targetId,memberVotes:group.m.map(p=>({playerId:p.id,targetId:votes.find(v=>v.voterId===p.id)?.targetId})),type:"Voting plan"});group.m.forEach(p=>{const ballot=votes.find(v=>v.voterId===p.id);if(!ballot)return;const loyalty=allianceLoyalty(group.a,p.id);group.a.loyalty[p.id]=Math.max(5,Math.min(100,loyalty+(ballot.targetId===plan.targetId?4:-12)));if(ballot.targetId!==plan.targetId){group.a.betrayals=group.a.betrayals||[];group.a.betrayals.push({episode:g.episode,playerId:p.id,reason:"Broke from alliance voting plan"})}});});
  const counts={};votes.forEach(v=>counts[v.targetId]=(counts[v.targetId]||0)+1);
  const plansOut=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([targetId])=>{const ids=votes.filter(v=>v.targetId===targetId).map(v=>v.voterId),alliance=groups.find(x=>ids.filter(id=>x.m.some(p=>p.id===id)).length>=2)?.a,leader=ps.filter(p=>ids.includes(p.id)).sort((x,y)=>(+y.stats[2]||5)-(+x.stats[2]||5))[0];return {targetId,voters:ids,allianceId:alliance?.id||null,leaderId:leader?.id,reason:alliance?"Alliance members coordinated, although not every member necessarily followed.":"Independent votes, shifting loyalties, or a split plan shaped this target."}});
  const swing=ps.filter(p=>groups.filter(a=>a.m.some(x=>x.id===p.id)).length!==1||Math.random()<.2).slice(0,4).map(p=>({playerId:p.id,note:groups.filter(a=>a.m.some(x=>x.id===p.id)).length>1?"They are connected to multiple groups and could swing between plans.":groups.some(a=>a.m.some(x=>rel(s,p,x)>0))?"They may be influenced by personal bonds outside their alliance.":"Their vote is not firmly committed and could shift."}));
