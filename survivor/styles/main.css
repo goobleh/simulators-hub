@@ -837,3 +837,48 @@ input[type="range"]::-moz-range-thumb,.range-line input[type="range"]::-moz-rang
 .alliance-history-status{display:flex!important;flex-wrap:wrap!important;gap:5px!important}
 .alliance-history-status span{font-size:9px!important;color:#bbb!important;background:#222!important;padding:4px 6px!important;border-radius:3px!important}
 @media(max-width:560px){.alliance-history-player{grid-template-columns:28px 1fr!important}.alliance-history-status{grid-column:1/-1!important;padding-left:36px!important}}
+
+/* Tribe lineup: all starting teams share a row; merge is always a full-width row beneath */
+.team-grid.tribe-count-4,.team-preview.tribe-count-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.team-grid.tribe-count-5,.team-preview.tribe-count-5{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.team-grid.tribe-count-6,.team-preview.tribe-count-6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.team-grid.tribe-count-4>.team-card:nth-child(5),.team-preview.tribe-count-4>.team-preview-item:nth-child(5),
+.team-grid.tribe-count-5>.team-card:nth-child(6),.team-preview.tribe-count-5>.team-preview-item:nth-child(6),
+.team-grid.tribe-count-6>.team-card:nth-child(7),.team-preview.tribe-count-6>.team-preview-item:nth-child(7){grid-column:1/-1}
+@media(max-width:900px){.team-grid.tribe-count-4,.team-preview.tribe-count-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.team-grid.tribe-count-5,.team-preview.tribe-count-5,.team-grid.tribe-count-6,.team-preview.tribe-count-6{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:560px){.team-grid.tribe-count-4,.team-preview.tribe-count-4,.team-grid.tribe-count-5,.team-preview.tribe-count-5,.team-grid.tribe-count-6,.team-preview.tribe-count-6{grid-template-columns:1fr!important}}
+/* Reduce gaps between tribe overview sections */
+.game-tribe-panel{margin:10px 0!important;padding:16px!important}
+.game-alliance{margin:5px 0!important}
+.game-alliance-details{justify-content:center!important;text-align:center!important;width:100%!important}
+.game-alliance-title{gap:7px!important}
+.game-alliance-title>span:first-of-type{font-size:10px!important;color:#aaa!important}
+/* Events heading matches confessionals, not tribe colours; stretch the event section */
+.game-events-panel{width:100%!important;max-width:none!important;margin:12px 0!important}
+.game-events-panel .game-panel-head h2{color:#ddd!important;background:none!important;-webkit-text-fill-color:#ddd!important}
+.game-events-panel .game-panel-head{width:100%!important}
+.game-event-list{width:100%!important}
+.game-event-list .game-event{width:100%!important}
+/* Rankings section colour coding */
+.ranking-winner{border-color:#8b7135!important;background:linear-gradient(135deg,#302716,#17140d)!important}
+.ranking-winner h2,.ranking-winner .placement{color:#e3c36b!important}
+.ranking-finalists{border-color:#777!important;background:linear-gradient(135deg,#25282b,#171819)!important}
+.ranking-finalists h2,.ranking-finalists .placement{color:#c7cbd1!important}
+.ranking-jury{border-color:#5d64a0!important;background:linear-gradient(135deg,#20223c,#171823)!important}
+.ranking-jury h2,.ranking-jury .placement{color:#aeb7f2!important}
+.ranking-everyone{border-color:#333!important;background:#151515!important}
+/* Alliance history as a compact coloured table */
+.alliance-history-table-wrap{overflow-x:auto;margin:8px 0}
+.alliance-history-table{width:100%;border-collapse:collapse;min-width:480px}
+.alliance-history-table th,.alliance-history-table td{padding:8px 7px;border-bottom:1px solid #303030;text-align:left;vertical-align:top;font-size:10px}
+.alliance-history-table th{color:#888;text-transform:uppercase;letter-spacing:.6px;background:#101010}
+.history-member-status{display:inline-flex;align-items:center;gap:4px;margin:3px 5px 3px 0;font-size:9px}
+.history-member-status b{color:#ddd;font-weight:600}
+.history-status{display:inline-block;border-radius:4px;padding:3px 6px;font-style:normal;font-size:9px;font-weight:700}
+.history-in,.history-active,.history-solid{background:#214c32;color:#a9e2b5}
+.history-immune{background:#27486a;color:#b3d8ff}
+.history-joined,.history-forming{background:#4a3c70;color:#d2c1ff}
+.history-defected,.history-fracturing{background:#6b3d32;color:#ffc4a9}
+.history-left,.history-dissolved{background:#632d38;color:#ffbac6}
+.history-out{background:#3b3b3b;color:#ccc}
+.history-eliminated{background:#542929;color:#f2b2b2}
