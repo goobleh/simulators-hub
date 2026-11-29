@@ -1047,3 +1047,44 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .relationship-table td:first-child .matrix-player-label>span:not(.matrix-avatar-placeholder){display:none!important}
 .relationship-table th:not(:first-child) .matrix-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:8px!important}
 .relationship-table td:first-child .matrix-avatar,.relationship-table td:first-child .matrix-avatar-placeholder{width:32px!important;height:32px!important;flex:0 0 32px!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:8px!important}
+
+/* Portrait frames: fill the square, regardless of source image aspect ratio */
+.team-player img,.team-preview-roster img,.game-portrait img,.game-player img,.game-vote-person img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.finalist-vote-image img,.winner-portrait img,.juror-chip img,.alliance-history-roster-card img,.history-player-cell img,.matrix-avatar{object-fit:cover!important;object-position:center!important}
+.game-portrait-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:12px!important}
+.game-portrait{width:clamp(90px,12vw,130px)!important;max-width:none!important;flex:0 0 clamp(90px,12vw,130px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+.game-portrait>img,.game-portrait>.game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;flex:0 0 auto!important;object-fit:cover!important;border-radius:8px!important}
+.game-portrait.alliance-member{width:clamp(90px,12vw,125px)!important;max-width:none!important;flex:0 0 clamp(90px,12vw,125px)!important}
+.game-portrait.alliance-member>img,.game-portrait.alliance-member>.game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important}
+.game-alliance-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;justify-content:center!important;align-items:stretch!important;width:100%!important}
+.game-alliance-row .game-alliance{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;align-self:stretch!important}
+.game-alliance-row:has(>.game-alliance:only-child){grid-template-columns:1fr!important}
+.game-alliance-row:has(>.game-alliance:only-child)>.game-alliance{width:50%!important;justify-self:center!important}
+.game-alliance{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:12px!important}
+.game-alliance-title{width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important}
+.game-alliance-title strong{font-size:14px!important;color:#fff!important}
+.game-alliance-title .alliance-rename{margin:0!important}
+.game-alliance .alliance-portraits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;width:100%!important;gap:10px!important}
+.game-alliance .alliance-portraits .game-portrait{width:clamp(86px,11vw,120px)!important;flex:0 0 clamp(86px,11vw,120px)!important;max-width:none!important}
+.game-alliance .alliance-portraits .game-portrait img,.game-alliance .alliance-portraits .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important}
+.game-alliance-details{margin-top:12px!important;width:100%!important;justify-content:center!important;text-align:center!important}
+.game-alliance-details>span{display:block!important;width:100%!important}
+.game-alliance-details .game-alliance-enemies{margin:6px 0 0!important}
+@media(max-width:700px){.game-alliance-row{grid-template-columns:1fr!important}.game-alliance-row:has(>.game-alliance:only-child)>.game-alliance{width:100%!important}}
+.game-events-panel .game-panel-head h2.game-subtitle{font-size:12px!important;font-weight:700!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:left!important;margin:0!important}
+.immunity-winner-panel .game-panel-head h2{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important;background:none!important}
+.immunity-winner-panel .game-panel-head>span{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+.immunity-winner-panel .game-portrait strong{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
+.immunity-winner-panel .game-portrait small{display:none!important}
+.finalist-group{margin-bottom:14px!important}.jury-group{margin-bottom:26px!important}
+.finalist-group .game-portrait-grid,.jury-group .game-portrait-grid{gap:12px!important}
+.finalist-group .game-portrait,.jury-group .game-portrait{width:clamp(76px,9vw,96px)!important;flex:0 0 clamp(76px,9vw,96px)!important}
+.finalist-group .game-portrait img,.jury-group .game-portrait img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important}
+.finalist-group .game-panel-head,.jury-group .game-panel-head{margin-bottom:12px!important}
+.finalist-group .game-panel-head h2,.jury-group .game-panel-head h2{font-size:16px!important;color:#fff!important}
+.finalist-group .game-panel-head>span,.jury-group .game-panel-head>span{font-size:10px!important;color:#888!important}
+.finalist-vote-image>img{width:100px!important;height:100px!important;aspect-ratio:1!important;object-fit:cover!important}
+.finalist-vote-image{width:100px!important;height:100px!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0 auto!important}
+.finalist-vote-image .juror-chip{position:absolute!important;right:-8px!important;bottom:-8px!important;width:30px!important;height:30px!important;border:2px solid #111!important;border-radius:50%!important;overflow:hidden!important}
+.finalist-vote-image .juror-chip img{width:100%!important;height:100%!important;object-fit:cover!important}
+.jury-reveal-card{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important}
+.jury-reveal-card>strong{font-size:12px!important}
