@@ -91,7 +91,8 @@ export function generateEvents(s,tribeId){
   if(candidate&&Math.random()<defectionChance){a.status="Fracturing";a.betrayals=a.betrayals||[];a.betrayals.push({episode:g.episode,playerId:candidate.id,reason:poorRelationships?"Low relationship trust within alliance":"Strategic disloyalty"});a.members=a.members.filter(x=>x!==candidate.id);if(a.leaderId===candidate.id)a.leaderId=a.members.length<=2?null:a.members[0]||null;if(a.members.length<2)a.status="Dissolved";a.loyalty[candidate.id]=Math.max(0,a.loyalty[candidate.id]-25)}
   else a.status="Solid";
  }}
- enforceRivalDisjointness(g);\n entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
+ enforceRivalDisjointness(g);
+ entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
 }
 function createTribal(s){
  const g=s.game,id=g.losers[g.tribalIndex];if(!id){finishEpisode(s);return}
