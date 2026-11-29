@@ -961,3 +961,13 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .alliance-history-table th{background:#222!important}
 .alliance-history-table .history-player-cell{border-radius:6px!important;justify-content:center!important;text-align:center!important;position:static!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-width:100px!important}
 .history-player-cell img,.history-player-cell .game-avatar-placeholder{width:34px!important;height:34px!important;object-fit:cover!important}
+
+/* Guaranteed readability on immunity winner labels, including merge */
+.immunity-winner-panel .game-panel-head h2{background:none!important;-webkit-text-fill-color:var(--tribe-color,#ddd)!important;color:var(--tribe-color,#ddd)!important}
+.immunity-winner-panel .game-panel-head>span{background:none!important;-webkit-text-fill-color:var(--tribe-color,#ddd)!important;color:var(--tribe-color,#ddd)!important}
+/* Keep alliances stacked until a dedicated compact-row layout can prove all portraits fit */
+.game-alliance-row{grid-template-columns:1fr!important}
+.game-alliance-details{justify-content:center!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+.game-alliance-enemies{display:inline!important;margin:0!important}
+.relationship-table th:first-child .matrix-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important}
+.relationship-table td:first-child .matrix-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important}
