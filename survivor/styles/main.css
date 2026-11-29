@@ -1159,3 +1159,10 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 /* Events subtitle matches the Confessionals table-header typography exactly */
 .game-events-panel .game-panel-head h2.game-subtitle{font-size:8px!important;letter-spacing:1px!important;font-weight:700!important;text-transform:uppercase!important;color:#819385!important;-webkit-text-fill-color:#819385!important;text-align:left!important;margin:0!important;padding:9px!important;line-height:normal!important;background:none!important;}
 .game-events-panel .game-panel-head{justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important;margin-bottom:0!important;padding:0!important;}
+
+/* Alliance card heading: centered name, rename action pinned right; member count precedes strength. */
+.game-alliance-title{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;min-height:34px!important;padding:0 90px 0 12px!important;}
+.game-alliance-title strong{width:100%!important;text-align:center!important;margin:0!important;}
+.game-alliance-title .alliance-rename{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;}
+.game-alliance-details{justify-content:center!important;align-items:center!important;gap:18px!important;}
+.game-alliance-member-count{order:0!important;}
