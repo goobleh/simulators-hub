@@ -1281,3 +1281,23 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .alliance-player-box .alliance-placeholder{
   width:24px!important;height:24px!important;flex:0 0 24px!important;
 }
+
+
+/* Contestant overview: force each castaway portrait into a fixed square crop.
+   This overrides later generic image rules that were leaving portrait images letterboxed. */
+.game-stage-contestants .game-portrait>img,
+.game-stage-contestants .game-portrait>.game-avatar-placeholder{
+  display:block!important;
+  width:clamp(90px,12vw,130px)!important;
+  min-width:clamp(90px,12vw,130px)!important;
+  max-width:clamp(90px,12vw,130px)!important;
+  height:clamp(90px,12vw,130px)!important;
+  min-height:clamp(90px,12vw,130px)!important;
+  max-height:clamp(90px,12vw,130px)!important;
+  flex:0 0 clamp(90px,12vw,130px)!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
