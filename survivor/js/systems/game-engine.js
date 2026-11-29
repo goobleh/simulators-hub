@@ -59,6 +59,12 @@ export function generateEvents(s,tribeId){
    entry.events.push({category:"Alliance",title:secret?"A secret alliance forms":counter?"A counter-alliance forms":"A new alliance forms",description:members.map(p=>p.name.split(" ")[0]).join(", ")+(secret?" quietly form a secret "+kind.toLowerCase()+".":counter?" band together to challenge "+(rival.name||"a rival alliance")+".":" agree to work together as a "+kind.toLowerCase()+".")+" Members are already discussing how to protect their numbers.",allianceId:alliance.id});
   }
  }
+ const localAlliances=g.alliances.filter(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&a.status!=="Dissolved");
+ if(localAlliances.length&&Math.random()<.22){const a=pick(localAlliances),members=a.members.filter(id=>ps.some(p=>p.id===id));if(members.length>=2){
+  if(a.status==="Forming")a.status="Solid";
+  if(Math.random()<.45){a.status="Fracturing";const defector=pick(members),p=g.cast.find(x=>x.id===defector);a.members=a.members.filter(x=>x!==defector);if(a.leaderId===defector)a.leaderId=a.members[0];entry.events.push({category:"Alliance",title:"An alliance begins to fracture",description:(p?.name||"A member")+" quietly distances themselves from "+(a.name||"their alliance")+" after disagreements over strategy. Their loyalty is now uncertain.",allianceId:a.id})}
+  else {a.status="Solid";entry.events.push({category:"Alliance",title:"Alliance loyalty is tested",description:(a.name||"The alliance")+" debates its next move, but its members decide to stay together for now.",allianceId:a.id})}
+ }}
  entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
 }
 function createTribal(s){
