@@ -1154,3 +1154,8 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .avatar img, .matrix-avatar, .team-player img, .team-preview-roster img, .game-portrait img, .game-player img, .game-vote-person img, .confessional-person img, .game-plan-feature img, .final-answer img, .game-ranking img, .final-ranking img, .jury-reveal-card img, .finalist-vote-image img, .winner-portrait img, .juror-chip img, .alliance-history-roster-card img, .history-player-cell img, .alliance-player img, .team-icon img, .relationship-table img {
   width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:1/1!important;flex:0 0 100%!important;display:block!important;
 }
+
+
+/* Events subtitle matches the Confessionals table-header typography exactly */
+.game-events-panel .game-panel-head h2.game-subtitle{font-size:8px!important;letter-spacing:1px!important;font-weight:700!important;text-transform:uppercase!important;color:#819385!important;-webkit-text-fill-color:#819385!important;text-align:left!important;margin:0!important;padding:9px!important;line-height:normal!important;background:none!important;}
+.game-events-panel .game-panel-head{justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important;margin-bottom:0!important;padding:0!important;}
