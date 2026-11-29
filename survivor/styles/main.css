@@ -1255,3 +1255,17 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   display:flex!important;align-items:center!important;justify-content:center!important;
   width:100%!important;min-width:0!important;overflow:hidden!important;
 }
+
+
+/* Relationship matrix: the corner header cell is removed; keep the first contestant header styled like every other player header. */
+.relationship-table thead th:first-child{
+  background:#0b0b0b!important;
+  color:#888!important;
+  width:auto!important;min-width:44px!important;max-width:none!important;
+  height:42px!important;padding:4px!important;
+  vertical-align:middle!important;text-align:center!important;
+}
+.relationship-table thead th:first-child .matrix-avatar{
+  width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;
+  object-fit:cover!important;display:block!important;margin:0 auto!important;
+}
