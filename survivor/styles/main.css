@@ -1020,3 +1020,25 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .history-cell{display:block!important;min-width:42px!important;width:100%!important;height:100%!important;background:#191919!important;border-radius:5px!important;padding:7px 4px!important;color:#ddd!important}
 .history-cell.history-joined,.history-cell.history-joined-immune,.history-cell.history-joined-eliminated,.history-cell.history-immune,.history-cell.history-eliminated,.history-cell.history-in,.history-cell.history-out,.history-cell.history-defected,.history-cell.history-left{background:#191919!important;color:#ddd!important}
 @media(max-width:600px){.alliance-history-roster{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important}.alliance-history-roster-card img,.alliance-history-roster-card .game-avatar-placeholder{width:52px!important;height:52px!important;flex-basis:52px!important}}
+
+/* Size each avatar frame per component, avoiding inherited width:100% conflicts */
+.game-vote-person img,.game-vote-person .game-avatar-placeholder{width:36px!important;height:36px!important;flex:0 0 36px!important;aspect-ratio:1!important}
+.confessional-person img,.confessional-person .game-avatar-placeholder{width:36px!important;height:36px!important;flex:0 0 36px!important;aspect-ratio:1!important}
+.game-plan-feature img,.game-plan-feature .game-avatar-placeholder{width:36px!important;height:36px!important;flex:0 0 36px!important;aspect-ratio:1!important}
+.final-answer img,.final-answer .game-avatar-placeholder{width:32px!important;height:32px!important;flex:0 0 32px!important;aspect-ratio:1!important}
+.jury-reveal-card img,.jury-reveal-card .game-avatar-placeholder,.finalist-vote-image img,.finalist-vote-image .game-avatar-placeholder,.juror-chip img,.juror-chip .game-avatar-placeholder{width:42px!important;height:42px!important;flex:0 0 42px!important;aspect-ratio:1!important}
+.winner-portrait img,.winner-portrait .game-avatar-placeholder{width:110px!important;height:110px!important;aspect-ratio:1!important}
+.final-ranking img,.final-ranking .game-avatar-placeholder{width:64px!important;height:64px!important;flex:0 0 64px!important;aspect-ratio:1!important}
+.ranking-winner .final-ranking img,.ranking-winner .final-ranking .game-avatar-placeholder{width:110px!important;height:110px!important;flex-basis:110px!important}
+.ranking-finalists .final-ranking img,.ranking-finalists .final-ranking .game-avatar-placeholder{width:88px!important;height:88px!important;flex-basis:88px!important}
+.ranking-jury .final-ranking img,.ranking-jury .final-ranking .game-avatar-placeholder{width:64px!important;height:64px!important;flex-basis:64px!important}
+.ranking-everyone .final-ranking img,.ranking-everyone .final-ranking .game-avatar-placeholder{width:56px!important;height:56px!important;flex-basis:56px!important}
+.relationship-player-header{font-size:0!important}
+.matrix-player-label>span:not(.matrix-avatar-placeholder){display:none!important}
+.matrix-player-label .matrix-avatar-placeholder{font-size:16px!important;color:#777!important}
+.relationship-player-header .matrix-avatar-placeholder{font-size:16px!important;color:#777!important}
+.relationship-player-header,.matrix-player-label{display:flex!important;align-items:center!important;justify-content:center!important}
+.ranking-finalists{border-color:#74533d!important;background:linear-gradient(135deg,#292019,#171513)!important}
+.ranking-finalists h2,.ranking-finalists .placement{color:#c79a76!important}
+.jury-group{background:linear-gradient(135deg,#20223c,#171823)!important;border:1px solid #5d64a0!important;border-radius:8px!important;padding:16px!important;margin:0 0 30px!important}
+.jury-group .game-panel-head h2,.jury-group .game-panel-head>span{color:#aeb7f2!important}
