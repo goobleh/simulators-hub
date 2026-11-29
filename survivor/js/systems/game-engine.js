@@ -28,9 +28,9 @@ export function runChallenge(s){
   const winner=weightedPick(scores);g.challenge={name:c.name,description:c.description,stats:c.w.map((w,i)=>w>0?["Physical","Endurance","Strategy","Social","Loyalty","Threat","Intuition"][i]:null).filter(Boolean),individual:true,winner:winner.playerId,results:scores};g.losers=["merge"];
  }else{
   const scores=activeTribes(g).map(t=>{const ps=playersOnTribe(g,t.id),avg=c.w.reduce((n,w,i)=>n+w*ps.reduce((a,p)=>a+(+p.stats[i]||5),0)/Math.max(1,ps.length),0),bond=ps.length>1?ps.reduce((n,p)=>n+ps.reduce((a,q)=>a+(p.id===q.id?0:rel(s,p,q)),0),0)/(ps.length*(ps.length-1)):0;const streak=(g.history||[]).filter(h=>h.type==="Immunity"&&h.winner!==t.id).slice(-3).length;return {tribeId:t.id,score:avg*(1+bond*.018)*(1+Math.min(.30,streak*.10))*(.40+Math.random()*1.20)}}).sort((a,b)=>b.score-a.score);
-  const winner=weightedPick(scores);g.challenge={name:c.name,description:c.description,stats:c.w.map((w,i)=>w>0?["Physical","Endurance","Strategy","Social","Loyalty","Threat","Intuition"][i]:null).filter(Boolean),winner:winner.tribeId,results:scores};g.losers=(scores.length>2?[scores[scores.length-1]]:scores.filter(x=>x.tribeId!==winner.tribeId)).map(x=>x.tribeId);
+  const winners=scores.slice(0,Math.min(2,scores.length)).map(x=>x.tribeId);g.challenge={name:c.name,description:c.description,stats:c.w.map((w,i)=>w>0?["Physical","Endurance","Strategy","Social","Loyalty","Threat","Intuition"][i]:null).filter(Boolean),winner:winners[0],winners,results:scores};g.losers=scores.filter(x=>!winners.includes(x.tribeId)).map(x=>x.tribeId);
  }
- g.stage="immunity";g.history.push({episode:g.episode,type:"Immunity",winner:g.challenge.winner});
+ g.stage="immunity";g.history.push({episode:g.episode,type:"Immunity",winner:g.challenge.winners||g.challenge.winner});
 }
 const eventTypes=[
  ["Camp Life","A shelter disagreement","A disagreement over the shelter leaves the tribe a little divided.","rel",-1],
@@ -62,7 +62,7 @@ function finaleScore(p){return (+p.stats[2]||5)*1.3+(+p.stats[3]||5)*1.4+(+p.sta
 function beginFinale(s){
  const g=s.game;
  g.finalists=g.cast.filter(alive).sort((a,b)=>finaleScore(b)-finaleScore(a));
- g.jury=g.cast.filter(p=>!alive(p)).slice(-7).reverse();
+ const eliminatedChronology=g.history.filter(h=>h.type==="Elimination").map(h=>h.playerId);const jurySize=Math.max(0,Number(s.settings.jurySize??7));g.jury=eliminatedChronology.slice().reverse().map(id=>g.cast.find(p=>p.id===id)).filter(Boolean).slice(0,jurySize);
  const prompts=["What was your biggest move, and why should we respect it?","How did you adapt when your plans fell apart?","Who did you betray, and was it worth it?","What was your strongest social connection?","What do you think your biggest weakness was?","How did you make decisions under pressure?","What moment best represents your game?","Why do you deserve to win?"];
  g.questions=g.jury.map(j=>{
   const answers=g.finalists.map(f=>({finalistId:f.id,text:"I tried to stay adaptable, build relationships, and make decisions that moved my game forward. Not every move worked, but I owned those choices and kept working toward the end."}));
