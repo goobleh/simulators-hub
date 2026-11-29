@@ -674,3 +674,33 @@ body,.topbar{background:#090a0c!important;background-image:none!important}
 .jury-reveal-card>strong{font-size:12px!important;color:#eee!important}
 
 .final-rankings{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;justify-items:center!important}
+
+/* November polish: consistent portrait rounding and quieter panels */
+.game-portrait img,.game-portrait .game-avatar-placeholder,.game-vote-person img,.game-vote-person .game-avatar-placeholder,.game-player img,.game-player .game-avatar-placeholder,.confessional-person img,.confessional-person .game-avatar-placeholder,.game-plan-feature img,.game-plan-feature .game-avatar-placeholder,.final-answer img,.final-answer .game-avatar-placeholder,.team-preview-roster img,.team-preview-roster .team-player-placeholder,.final-ranking img,.final-ranking .game-avatar-placeholder,.juror-chip img,.juror-chip .game-avatar-placeholder,.finalist-vote-image img,.finalist-vote-image .game-avatar-placeholder,.winner-portrait img,.winner-portrait .game-avatar-placeholder{border-radius:12px!important}
+.team-preview-roster .team-player img,.team-preview-roster .team-player-placeholder{width:42px!important;height:42px!important;flex-basis:42px!important}
+.team-preview-item,.team-card{border-color:#242424!important;background:#090909!important}
+.game-tribe-panel,.immunity-winner-panel,.finalist-group,.jury-group{width:100%!important;text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+.game-tribe-panel .game-portrait-grid,.immunity-winner-panel .game-portrait-grid,.finalist-group .game-portrait-grid,.jury-group .game-portrait-grid{width:100%!important;justify-content:center!important;justify-items:center!important;margin-left:auto!important;margin-right:auto!important}
+.immunity-winner-panel .game-portrait{max-width:150px!important}
+.game-tribe-panel .game-portrait img,.game-tribe-panel .game-avatar-placeholder{border-radius:12px!important}
+.compact-voting-plan{border-bottom:1px solid #292929!important;padding:14px 10px!important;background:#151515!important}
+.compact-voting-plan:last-child{border-bottom:0!important}
+.compact-voting-plan .plan-meta .plan-votes{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+.plan-voter-icons{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:wrap!important}
+.plan-voter-icons img,.plan-voter-icons .game-avatar-placeholder{width:24px!important;height:24px!important;object-fit:cover!important;border-radius:8px!important}
+.compact-voting-plan .plan-target strong img,.compact-voting-plan .plan-target strong .game-avatar-placeholder{border-radius:8px!important}
+.game-panel.vote-reveal,.game-panel.winner-panel,.game-panel.finalist-speeches,.game-panel:has(.game-voting-record){border-color:#222!important;background:#080808!important}
+.finalist-speeches .final-speech{background:#151515!important;border-color:#292929!important;color:#ddd!important}
+.finalist-speeches blockquote{border-left-color:#333!important;color:#bbb!important}
+.winner-portrait{width:clamp(120px,28vw,190px)!important;margin:12px auto!important}
+.winner-portrait img,.winner-portrait .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:12px!important}
+.final-rankings{display:flex!important;flex-direction:column!important;align-items:center!important;gap:30px!important;width:100%!important}
+.ranking-group{width:100%!important;text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
+.ranking-group h2{font-size:13px!important;letter-spacing:1.5px!important;text-transform:uppercase!important;color:#aaa!important;margin:0!important}
+.ranking-group-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:20px!important;width:100%!important}
+.ranking-winner .final-ranking img,.ranking-winner .final-ranking .game-avatar-placeholder{width:110px!important;height:110px!important}
+.ranking-finalists .final-ranking img,.ranking-finalists .final-ranking .game-avatar-placeholder{width:88px!important;height:88px!important}
+.ranking-jury .final-ranking img,.ranking-jury .final-ranking .game-avatar-placeholder{width:64px!important;height:64px!important}
+.ranking-winner .final-ranking,.ranking-finalists .final-ranking,.ranking-jury .final-ranking{width:auto!important}
+.final-ranking .placement{font-size:16px!important}
+.final-ranking strong{color:#eee!important}
