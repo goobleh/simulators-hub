@@ -17,6 +17,7 @@ function prepare(s){
 const rel=(s,a,b)=>({"Best friends":3,"Close allies":2,"Friendly":1,"Distant":-1,"Rivals":-2,"Enemies":-3}[s.relationships[[a.id,b.id].sort().join("|")]]||0);
 const allianceLoyalty=(a,id)=>Math.max(0,Math.min(100,Number((a.loyalty||{})[id]??65)));
 function allianceRelAverage(s,p,members){const others=members.filter(id=>id!==p.id).map(id=>s.game.cast.find(q=>q.id===id)).filter(Boolean);return others.length?others.reduce((sum,q)=>sum+rel(s,p,q),0)/others.length:0}
+function enforceRivalDisjointness(g){const byId=new Map(g.alliances.map(a=>[a.id,a]));g.alliances.forEach(a=>{a.enemyAllianceIds=(a.enemyAllianceIds||[]).filter(id=>{const rival=byId.get(id);if(!rival||rival===a||rival.status==="Dissolved"||rival.status==="Disbanded")return false;const shared=(a.members||[]).some(pid=>(rival.members||[]).includes(pid));if(shared){rival.enemyAllianceIds=(rival.enemyAllianceIds||[]).filter(x=>x!==a.id);return false;}return true;});});}
 function adjustAllianceLoyalty(s,a){a.loyalty=a.loyalty||{};(a.members||[]).forEach(id=>{const p=s.game.cast.find(x=>x.id===id);if(!p)return;const avg=allianceRelAverage(s,p,a.members);a.loyalty[id]=Math.max(5,Math.min(100,allianceLoyalty(a,id)+avg*5+(Math.random()<.12?(Math.random()*6-3):0)))});}
 export function runChallenge(s){
  const g=s.game,types=[
@@ -67,7 +68,7 @@ export function generateEvents(s,tribeId){
     const members=[seed,...recruitPool.slice(0,size-1).map(x=>x.p)];
     const duplicate=g.alliances.some(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&a.members.length===members.length&&a.members.every(id=>members.some(p=>p.id===id)));
     if(!duplicate){
-     const rival=existing.find(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id)&&!members.some(p=>p.id===id)));
+     const rival=existing.find(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&!members.some(p=>(a.members||[]).includes(p.id)));
      const counter=!!rival&&Math.random()<.38,secret=Math.random()<.32;
      const kind=members.length===2?"Duo":members.length>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
      const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5)+(+b.stats[6]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)+(+a.stats[6]||5)))[0];
@@ -90,7 +91,7 @@ export function generateEvents(s,tribeId){
   if(candidate&&Math.random()<defectionChance){a.status="Fracturing";a.betrayals=a.betrayals||[];a.betrayals.push({episode:g.episode,playerId:candidate.id,reason:poorRelationships?"Low relationship trust within alliance":"Strategic disloyalty"});a.members=a.members.filter(x=>x!==candidate.id);if(a.leaderId===candidate.id)a.leaderId=a.members.length<=2?null:a.members[0]||null;if(a.members.length<2)a.status="Dissolved";a.loyalty[candidate.id]=Math.max(0,a.loyalty[candidate.id]-25)}
   else a.status="Solid";
  }}
- entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
+ enforceRivalDisjointness(g);\n entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
 }
 function createTribal(s){
  const g=s.game,id=g.losers[g.tribalIndex];if(!id){finishEpisode(s);return}
