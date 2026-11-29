@@ -508,3 +508,24 @@ body,.topbar{background:#090a0c!important;background-image:none!important}
 .team-preview-item .team-swatch{margin:0 0 10px!important}
 .assignment-method{margin-top:14px!important}
 @media(max-width:700px){.team-card{padding:12px!important}.episode-summary{padding:9px 11px!important}.episode-summary-right{gap:5px!important}}
+
+/* Drag-and-drop tribe placement */
+.manual-assignment{margin-top:14px}
+.manual-team-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.manual-team-drop,.manual-unassigned-drop{border:1px solid #303033;border-radius:6px;background:#151517;padding:12px;min-height:120px;transition:border-color .12s,background .12s}
+.manual-team-drop.drag-over,.manual-unassigned-drop.drag-over{border-color:#aaa;background:#202023}
+.manual-team-heading{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid #303033}
+.manual-team-heading strong{font-size:13px}
+.manual-team-heading small{margin-left:auto;color:#888;font-size:11px}
+.manual-team-colour{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.manual-team-players{display:flex;flex-wrap:wrap;gap:7px;min-height:30px}
+.manual-player-chip{display:flex;align-items:center;gap:7px;background:#222225;border:1px solid #3a3a3d;border-radius:5px;padding:5px 7px;cursor:grab;user-select:none;font-size:12px;color:#eee;max-width:100%}
+.manual-player-chip:active{cursor:grabbing}
+.manual-player-chip.dragging{opacity:.35}
+.manual-player-chip img,.manual-player-placeholder{width:25px;height:25px;object-fit:cover;border-radius:3px;background:#333;display:grid;place-items:center;flex-shrink:0}
+.manual-player-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.manual-player-chip small{color:#888;font-size:11px;margin-left:2px}
+.manual-team-empty{color:#777;font-size:11px;align-self:center;padding:6px}
+.manual-unassigned-drop{margin-top:12px;min-height:72px}
+.manual-unassigned-drop>strong{display:block;font-size:12px;color:#999;margin-bottom:9px}
+@media(max-width:600px){.manual-team-board{grid-template-columns:1fr}.manual-player-chip{max-width:100%}}
