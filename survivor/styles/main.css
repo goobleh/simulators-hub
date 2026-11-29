@@ -1238,3 +1238,20 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   margin:0 auto!important;
   border-radius:6px!important;
 }
+
+
+/* Relationship matrix portraits: override generic table-image sizing and fill each 32px square. */
+.relationship-table .matrix-avatar{
+  display:block!important;box-sizing:border-box!important;
+  width:32px!important;min-width:32px!important;max-width:32px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;
+  aspect-ratio:1/1!important;flex:0 0 32px!important;
+  object-fit:cover!important;object-position:center!important;
+  padding:0!important;margin:0 auto!important;border-radius:8px!important;
+}
+.relationship-table thead th:not(:first-child) .matrix-avatar,
+.relationship-table .matrix-player-label .matrix-avatar{width:32px!important;height:32px!important}
+.relationship-table .matrix-player-label{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;overflow:hidden!important;
+}
