@@ -736,3 +736,6 @@ input[type="range"]::-moz-range-thumb{width:12px!important;height:12px!important
 .ranking-jury .final-ranking img,.ranking-jury .final-ranking .game-avatar-placeholder{border-radius:8px!important}
 @media(max-width:850px){.team-preview{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:560px){.team-preview{grid-template-columns:repeat(2,minmax(0,1fr))!important}.team-preview-item.merge-preview-item{grid-column:1/-1!important}}
+
+/* Use contain for all uploaded portraits so landscape photos are not clipped */
+.player-preview .avatar img,.game-portrait img,.game-player img,.game-vote-person img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.team-player img,.team-preview-roster img{object-fit:contain!important;object-position:center!important}
