@@ -798,7 +798,7 @@ input[type="range"]::-moz-range-thumb,.range-line input[type="range"]::-moz-rang
 .range-line input[type="range"]::-webkit-slider-runnable-track{height:4px!important;border-radius:999px!important}
 .range-line input[type="range"]::-moz-range-track{height:4px!important;border-radius:999px!important}
 .range-line input[type="range"]{border-radius:999px!important}
-.player-preview .avatar,.avatar,.team-player img,.team-preview-roster img,.game-portrait img,.game-player img,.game-vote-person img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.finalist-vote-image img,.winner-portrait img,.juror-chip img{aspect-ratio:1!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.player-preview .avatar,.avatar{aspect-ratio:1!important;object-fit:contain!important;object-position:center!important}.team-player img,.team-preview-roster img,.game-portrait img,.game-player img,.game-vote-person img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.finalist-vote-image img,.winner-portrait img,.juror-chip img{aspect-ratio:1!important;object-fit:contain!important;object-position:center!important}
 .player-preview .avatar img{width:100%!important;height:100%!important}
 .team-preview-roster .team-player img{width:42px!important;height:42px!important;flex:0 0 42px!important}
 .game-vote-person img,.game-player img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.finalist-vote-image img,.winner-portrait img,.juror-chip img{display:block!important}
