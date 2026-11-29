@@ -1166,3 +1166,5 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .game-alliance-title .alliance-rename{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;}
 .game-alliance-details{justify-content:center!important;align-items:center!important;gap:18px!important;}
 .game-alliance-member-count{order:0!important;}
+
+.challenge-winner-grid .game-portrait small{display:block!important;color:#aaa!important;font-size:10px!important;text-align:center!important;margin-top:4px!important;}
