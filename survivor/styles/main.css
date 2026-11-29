@@ -551,3 +551,42 @@ body,.topbar{background:#090a0c!important;background-image:none!important}
 .manual-unassigned-drop.drag-over{border-color:#aaa!important;background:#202023!important}
 .manual-unassigned-drop .team-preview-roster{justify-content:flex-start!important}
 @media(max-width:600px){.team-preview.manual-preview-editing{grid-template-columns:1fr}.team-preview-item.merge-preview-item{grid-column:1}}
+
+/* Gameplay pages: match the season-builder's restrained neutral UI */
+.game-brand{border-bottom-color:#292b2e;color:#e5e5e5}
+.game-heading{margin:8px 0 26px;align-items:center}
+.game-heading h1{font-size:30px;letter-spacing:-1px;font-weight:700;color:#f2f2f2}
+.game-heading p{color:#777;font-size:12px;line-height:1.6}
+.game-live{color:#999;border-color:#353535;background:#151515;border-radius:2px}
+.game-panel{background:#111!important;border:1px solid #292b2e!important;border-radius:3px!important;padding:20px!important;box-shadow:none!important}
+.game-panel-head{margin-bottom:16px}
+.game-panel-head h2{font-size:13px;color:#eee}
+.game-panel-head>span,.game-alliance-title span{color:#777!important}
+.game-tribe-panel{border-left:3px solid color-mix(in srgb,var(--tribe-color,#777) 45%,#292b2e)!important}
+.game-tribe-panel .game-panel-head h2{color:#ddd!important}
+.game-portrait{background:transparent!important;border:0!important;border-radius:2px!important;padding:4px!important}
+.game-portrait strong{color:#e4e4e4!important;font-size:11px}
+.game-portrait-grid{gap:12px 10px}
+.game-player,.game-event,.game-vote-record,.final-answer,.final-ranking,.game-people-line>span,.revealed-vote{background:#151515!important;border-color:#303030!important;border-radius:2px!important}
+.game-player{color:#ddd}
+.game-event>span,.challenge-stats>span,.game-table th,.game-tribe-tabs span,.game-empty{color:#777!important}
+.game-event h3,.game-plan h3{color:#e5e5e5}
+.game-event p,.game-plan p,.game-heading p,.game-empty{color:#888!important}
+.game-tribe-tabs span{background:#111!important;border-color:#303030!important;color:#888!important;border-radius:2px!important}
+.game-tribe-tabs span.active{background:#1b1b1b!important;border-color:#555!important;color:#eee!important}
+.challenge-stats i{background:#151515!important;border-color:#333!important;color:#bbb!important;border-radius:2px!important}
+.challenge-result{border-color:#303030!important}
+.challenge-result span,.challenge-result strong,.vote-tally strong,.winner-votes,.final-answer strong,.final-ranking .placement,.final-ranking>b{color:#ccc!important}
+.game-table th{border-bottom-color:#333!important}
+.game-table td{border-bottom-color:#282828!important;color:#ccc!important}
+.game-plan,.game-swing,.game-alliance{border-color:#292929!important}
+.game-plan b{color:#ddd!important}
+.game-plan-feature .eyebrow{color:#777!important}
+.game-people-line>span{color:#ccc!important}
+.game-footer{margin:18px 0 30px}
+.game-footer .btn.primary{background:#eee!important;border-color:#eee!important;color:#080808!important}
+.winner-panel{padding:36px 20px!important}
+.winner-panel h2{color:#f1f1f1}
+.winner-panel p{color:#888!important}
+.game-history p{color:#888!important;border-color:#292929!important}
+@media(max-width:600px){.game-panel{padding:14px!important}.game-heading h1{font-size:25px}.game-portrait-grid{gap:8px}.game-footer{margin:14px 0 24px}}
