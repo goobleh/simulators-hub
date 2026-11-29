@@ -17,7 +17,7 @@ function render(){
  ensureData();save();setActiveNavigation(page);
  const episodeCount=()=>getEpisodeCount(state),episodePhase=(i)=>getEpisodePhase(state,i);
  const pages={setup:()=>renderSetup({state,heading,field,esc,rangeField}),timeline:()=>renderTimeline({state,heading,esc,twistDefs,episodeCount,episodePhase}),cast:()=>renderCast({state,heading,esc,displayName,ARCHETYPES}),teams:()=>renderTeams({state,heading,esc,displayName,safeColor}),relationships:()=>renderRelationships({state,heading,esc,displayName,RELATIONSHIPS,relColor}),game:()=>renderGame({state})};
- document.getElementById("page-content").innerHTML=pages[page]();window.scrollTo({top:0,left:0,behavior:"instant"});
+ document.getElementById("page-content").innerHTML=pages[page]();window.scrollTo(0,0);
 }
 function openUrlDialog(target){
  document.querySelector(".url-backdrop")?.remove();
