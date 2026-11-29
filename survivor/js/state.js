@@ -11,7 +11,7 @@ export function ensureData(){
  state.alliances=Array.isArray(state.alliances)?state.alliances:[];
  state.relationships=state.relationships||{};
  const n=Number(state.settings.castSize)||18;
- while(state.cast.length<n){const i=state.cast.length;state.cast.push({id:crypto.randomUUID(),name:"",nicknameOn:false,nickname:"",image:"",gender:i%2===0?"Female":"Male",archetype:"The Balanced",class:"All-rounder",stats:[5,5,5,5,5,5,5],team:""})}state.cast.forEach((p,i)=>{if(!p.gender)p.gender=i%2===0?"Female":"Male"});
+ while(state.cast.length<n){const i=state.cast.length;state.cast.push({id:crypto.randomUUID(),name:"",nicknameOn:false,nickname:"",image:"",gender:i%2===0?"Female":"Male",archetype:"The Balanced",class:"All-rounder",stats:[5,5,5,5,5,5,5],team:""})}state.cast.forEach((p,i)=>{if(!p.gender)p.gender=i%2===0?"Female":"Male";else if(p.gender==="Woman")p.gender="Female";else if(p.gender==="Man")p.gender="Male"});
  if(state.cast.length>n)state.cast=state.cast.slice(0,n);
  const t=Number(state.settings.tribes)||2;
  while(state.teams.length<t+1)state.teams.push({id:"team"+state.teams.length,name:state.teams.length===t?"Merge":"Team "+(state.teams.length+1),label:"",color:["#777777","#a5a5a5","#555555","#888888"][state.teams.length%4],color1:["#777777","#a5a5a5","#555555","#888888"][state.teams.length%4],color2:"#303030",gradient:false});
