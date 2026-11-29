@@ -447,7 +447,7 @@ body,.topbar{background:#080808!important;background-image:none!important;backdr
 
 
 /* November setup and timeline refinements */
-.page-heading>.eyebrow{display:none!important}
+.page-heading .eyebrow{display:none!important}
 body,.topbar{background:#090a0c!important;background-image:none!important}
 .topbar{border-bottom-color:#292b2e!important}
 .setup-card,.player-card,.team-card,.alliance-card,.game-panel,.episode-card,.twist-category,.event-option,.team-preview-item,.game-portrait,.game-vote-record,.game-plan,.final-answer,.final-ranking,.game-event,.game-tribe-tabs span,.game-tribe-tabs span.active{background:#111214!important;border-color:#292b2e!important;box-shadow:none!important}
