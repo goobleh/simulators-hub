@@ -628,3 +628,47 @@ body,.topbar{background:#090a0c!important;background-image:none!important}
 .compact-voting-plan .plan-target strong{display:flex;align-items:center}
 .compact-voting-plan .plan-meta{align-items:center}
 .compact-voting-plan .plan-meta span{display:flex;align-items:center;gap:3px}
+
+/* FIX: preview castaways were visually clipped; force every roster item into the grid */
+.team-preview{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important}
+.team-preview-item:not(.merge-preview-item){min-width:0!important}
+.team-preview-roster{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;max-width:none!important}
+.team-preview-roster .team-player{min-width:0!important;width:100%!important;justify-content:center!important;flex-direction:column!important;padding:4px!important}
+.team-preview-roster .team-player img,.team-preview-roster .team-player-placeholder{width:48px!important;height:48px!important;flex-basis:48px!important}
+.team-preview-roster .team-player span{white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important}
+@media(max-width:600px){.team-preview{grid-template-columns:1fr!important}.team-preview-item.merge-preview-item{grid-column:1!important}.team-preview-roster{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Tribe group is just heading, count, and centred castaways */
+.game-tribe-panel,.immunity-winner-panel,.finalist-group,.jury-group{background:transparent!important;border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 30px!important}
+.game-tribe-panel .game-panel-head{margin:0 0 14px!important}
+.game-tribe-panel .game-panel-head h2{font-size:25px!important;font-weight:700!important}
+.game-tribe-panel .game-panel-head>span{font-size:11px!important;letter-spacing:1px!important;color:#888!important}
+.game-tribe-panel .game-portrait-grid{grid-template-columns:repeat(auto-fill,minmax(110px,150px))!important;justify-content:center!important;gap:18px!important}
+.game-tribe-panel .game-portrait{max-width:150px!important;width:100%!important}
+.game-tribe-panel .game-portrait img,.game-tribe-panel .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important;object-position:center!important}
+.immunity-winner-panel .game-panel-head h2{color:#aaa!important}
+.jury-group .game-portrait{max-width:86px!important}
+.jury-group .game-portrait strong{font-size:9px!important}
+.jury-group .game-portrait small{font-size:8px!important}
+.jury-group .game-portrait-grid{grid-template-columns:repeat(auto-fill,minmax(70px,86px))!important;gap:12px!important}
+.finalist-group .game-portrait{max-width:150px!important}
+/* Final rankings reuse the same unboxed castaway presentation */
+.final-rankings{display:grid;gap:16px;background:transparent!important;border:0!important;padding:0!important}
+.final-ranking{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:5px!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important}
+.final-ranking .placement{font-size:23px!important;color:#ddd!important}
+.final-ranking img,.final-ranking .game-avatar-placeholder{width:110px!important;height:110px!important;border-radius:0!important}
+.final-ranking div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
+.final-ranking strong{font-size:13px!important}
+.final-ranking small{font-size:10px!important;color:#888!important}
+.final-ranking>b{font-size:10px!important;color:#aaa!important}
+/* Voting plans and revealed jury votes use the requested charcoal */
+.compact-voting-plan,.game-plan{background:#151515!important;border-color:#151515!important}
+.compact-voting-plan .plan-icon{display:none!important}
+.compact-voting-plan .plan-target strong{display:flex!important;align-items:center!important;gap:8px!important}
+.compact-voting-plan .plan-target strong img,.compact-voting-plan .plan-target strong .game-avatar-placeholder{width:28px!important;height:28px!important;object-fit:cover!important;border-radius:0!important}
+.compact-voting-plan .plan-meta,.compact-voting-plan .plan-target span{color:#888!important}
+.jury-reveal-card{width:100%!important;max-width:320px!important;background:#151515!important;border:0!important;border-radius:0!important;padding:8px!important}
+.finalist-vote-image{position:relative;width:110px;height:110px;margin:4px auto}
+.finalist-vote-image>img,.finalist-vote-image>.game-avatar-placeholder{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+.juror-chip{position:absolute;right:-7px;bottom:-7px;width:36px;height:36px;border:2px solid #151515;background:#151515}
+.juror-chip img,.juror-chip .game-avatar-placeholder{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+.jury-reveal-card>strong{font-size:12px!important;color:#eee!important}
