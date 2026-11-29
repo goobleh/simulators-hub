@@ -1099,3 +1099,11 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .game-alliance .alliance-portraits .game-portrait img,.game-alliance .alliance-portraits .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important}
 .finalist-group{margin-bottom:18px!important}
 .jury-group{margin-bottom:26px!important}
+
+/* Explicit square dimensions (aspect-ratio alone does not override intrinsic img height) */
+.game-portrait{width:clamp(90px,12vw,130px)!important;height:auto!important;flex:0 0 clamp(90px,12vw,130px)!important}
+.game-portrait>img,.game-portrait>.game-avatar-placeholder{width:clamp(90px,12vw,130px)!important;height:clamp(90px,12vw,130px)!important;flex:0 0 clamp(90px,12vw,130px)!important;aspect-ratio:1/1!important;object-fit:cover!important}
+.game-portrait.alliance-member{width:clamp(110px,13vw,150px)!important;flex:0 0 clamp(110px,13vw,150px)!important}
+.game-portrait.alliance-member>img,.game-portrait.alliance-member>.game-avatar-placeholder{width:clamp(110px,13vw,150px)!important;height:clamp(110px,13vw,150px)!important;flex:0 0 clamp(110px,13vw,150px)!important;aspect-ratio:1/1!important;object-fit:cover!important}
+.finalist-group .game-portrait,.jury-group .game-portrait{width:clamp(76px,9vw,96px)!important;flex:0 0 clamp(76px,9vw,96px)!important}
+.finalist-group .game-portrait img,.finalist-group .game-portrait .game-avatar-placeholder,.jury-group .game-portrait img,.jury-group .game-portrait .game-avatar-placeholder{width:clamp(76px,9vw,96px)!important;height:clamp(76px,9vw,96px)!important;flex:0 0 clamp(76px,9vw,96px)!important;aspect-ratio:1/1!important;object-fit:cover!important}
