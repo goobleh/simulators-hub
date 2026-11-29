@@ -108,9 +108,9 @@ function beginFinale(s){
  g.juryVotes=g.jury.map(j=>{
   const scores=g.finalists.map(f=>{
    const relation=s.relationships[[j.id,f.id].sort().join("|")];
-   const relScore={"Best friends":6,"Close allies":4,"Friendly":2,"Distant":-1,"Rivals":-3,"Enemies":-5}[relation]||0;
-   const alliance=g.alliances.filter(a=>(a.members||[]).includes(j.id)&&(a.members||[]).includes(f.id)).length*2.5;
-   return {id:f.id,score:finaleScore(f)+alliance+relScore+Math.random()*8};
+   const relScore={"Best friends":10,"Close allies":7,"Friendly":4,"Distant":-2,"Rivals":-6,"Enemies":-10}[relation]||0;
+   const alliance=g.alliances.filter(a=>(a.members||[]).includes(j.id)&&(a.members||[]).includes(f.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded").length*4;
+   return {id:f.id,score:finaleScore(f)*.45+alliance+relScore+Math.random()*18};
   });
   return {jurorId:j.id,targetId:weightedPick(scores).id};
  }).sort(()=>Math.random()-.5);
