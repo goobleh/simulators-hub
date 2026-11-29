@@ -971,3 +971,12 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .game-alliance-enemies{display:inline!important;margin:0!important}
 .relationship-table th:first-child .matrix-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important}
 .relationship-table td:first-child .matrix-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important}
+
+/* Season setup slider: larger knob, shorter track, track centered within slider */
+.setup-format .range-line{width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
+.setup-format .range-line input[type="range"]{flex:1;width:100%;min-width:0;height:24px!important;margin:0!important;padding:0!important;background:transparent!important;display:block;align-self:center}
+.setup-format .range-line input[type="range"]::-webkit-slider-runnable-track{width:82%!important;height:5px!important;margin:0 auto!important;background:#3a3a3a!important;border-radius:999px!important}
+.setup-format .range-line input[type="range"]::-moz-range-track{width:82%!important;height:5px!important;margin:0 auto!important;background:#3a3a3a!important;border-radius:999px!important}
+.setup-format .range-line input[type="range"]::-webkit-slider-thumb{width:19px!important;height:19px!important;margin-top:-7px!important;background:#e6e6e6!important;border:2px solid #111!important;box-shadow:0 0 0 1px #777!important}
+.setup-format .range-line input[type="range"]::-moz-range-thumb{width:17px!important;height:17px!important;background:#e6e6e6!important;border:2px solid #111!important;box-shadow:0 0 0 1px #777!important}
+.setup-format .range-value{align-self:center}
