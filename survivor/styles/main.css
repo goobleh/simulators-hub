@@ -444,3 +444,67 @@ body,.topbar{background:#080808!important;background-image:none!important;backdr
 .game-tribe-tabs span.active{background:#151915!important;border-color:#343a35!important;color:#d5ddd6!important}
 .challenge-stats i{background:#151815!important;border-color:#303630!important;color:#c4cec6!important}
 .challenge-result strong,.winner-votes,.final-answer strong,.final-ranking .placement,.final-ranking>b{color:#c4cec6!important}
+
+
+/* November setup and timeline refinements */
+.page-heading>.eyebrow{display:none!important}
+body,.topbar{background:#090a0c!important;background-image:none!important}
+.topbar{border-bottom-color:#292b2e!important}
+.setup-card,.player-card,.team-card,.alliance-card,.game-panel,.episode-card,.twist-category,.event-option,.team-preview-item,.game-portrait,.game-vote-record,.game-plan,.final-answer,.final-ranking,.game-event,.game-tribe-tabs span,.game-tribe-tabs span.active{background:#111214!important;border-color:#292b2e!important;box-shadow:none!important}
+.setup-card{border:1px solid #292b2e!important;border-radius:3px!important}
+.setup-kicker{display:none!important}
+.setup-card .section-head p,.hint,.page-heading p{color:#85888b!important}
+.setup-format .range-field{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+.range-field{padding:0!important}
+.range-line input[type=range]{accent-color:#aaa!important}
+.range-value{color:#e2e2e2}
+.btn.primary{background:#e4e4e4!important;color:#111!important;border-color:#e4e4e4!important}
+.btn.primary:hover{background:#c9c9c9!important;border-color:#c9c9c9!important}
+.setup-identity-fields{gap:18px}
+.finale-description{display:block;margin-top:7px;line-height:1.45}
+.setup-format-note{display:none!important}
+.event-option,.event-option:hover,.event-option:has(input:checked){background:#151517!important;border-color:#363638!important;box-shadow:none!important}
+.event-option-number{border-color:#3a3a3c!important;color:#aaa!important}
+.event-option-copy strong{color:#eee!important}
+.event-option-copy small,.event-option-meta>span{color:#888!important}
+.event-option-meta{border-top-color:#29292b!important}
+.event-option-meta i{border-color:#555!important;background:#252527!important}
+.event-option:has(input:checked) .event-option-meta i{background:#aaa!important;border-color:#aaa!important}
+.event-option:has(input:checked) .event-option-meta i:after{background:#111!important}
+.event-option:focus-within{outline-color:#888!important}
+.stat-card{background:#111214!important;border-color:#292b2e!important}
+.timeline-schedule{margin-top:18px}
+.episode-list{gap:7px!important}
+.episode-card{border-radius:5px!important;overflow:hidden}
+.episode-card.pre-merge,.episode-card.merge-episode{background:#111214!important;border-color:#292b2e!important}
+.episode-summary{padding:10px 13px!important;min-height:0!important}
+.episode-summary>span:first-child{gap:8px!important}
+.episode-summary strong{font-size:11px!important}
+.phase-label,.merge-episode .phase-label{background:#222!important;color:#aaa!important;border-radius:3px!important;padding:4px 6px!important}
+.episode-count{color:#888!important}
+.episode-count b{font-size:12px!important}
+.episode-body{border-top-color:#292b2e!important;padding:0 12px 10px!important}
+.episode-selected-twists{gap:4px!important}
+.episode-selected-twists i{font-size:8px!important;padding:4px 6px!important;border-radius:3px!important;background:#242426!important;border-color:#38383a!important;color:#ddd!important}
+.episode-selected-twists i.cat-elimination{background:#382522!important;border-color:#654039!important;color:#e9a596!important}
+.episode-selected-twists i.cat-teams{background:#202d3b!important;border-color:#405875!important;color:#a9c9e9!important}
+.episode-selected-twists i.cat-immunity{background:#383019!important;border-color:#65552d!important;color:#e2cc89!important}
+.episode-selected-twists i.cat-other{background:#242426!important;border-color:#38383a!important;color:#ddd!important}
+.twist-option.selected{background:#242426!important;border-color:#444!important;color:#ddd!important}
+.twist-option.selected.cat-elimination{background:#382522!important;border-color:#654039!important;color:#e9a596!important}
+.twist-option.selected.cat-teams{background:#202d3b!important;border-color:#405875!important;color:#a9c9e9!important}
+.twist-option.selected.cat-immunity{background:#383019!important;border-color:#65552d!important;color:#e2cc89!important}
+.twist-category h3.cat-elimination{background:#382522!important;color:#e9a596!important}
+.twist-category h3.cat-teams{background:#202d3b!important;color:#a9c9e9!important}
+.twist-category h3.cat-immunity{background:#383019!important;color:#e2cc89!important}
+.twist-category h3.cat-other{background:#242426!important;color:#ddd!important}
+.team-identities{background:#111214!important;border:1px solid #292b2e!important;border-radius:3px!important}
+.team-card{padding:14px!important;border:1px solid #292b2e!important;border-radius:3px!important;background:#111214!important;text-align:left!important}
+.team-identity-row{flex-direction:row!important;align-items:center!important}
+.team-card .field,.team-card .team-colour-options{justify-items:stretch!important;text-align:left!important}
+.team-contrast-test{margin-top:0!important;border-radius:3px!important}
+.team-grid{gap:12px!important}
+.team-preview-item{background:transparent!important;border:0!important}
+.team-preview-item .team-swatch{margin:0 0 10px!important}
+.assignment-method{margin-top:14px!important}
+@media(max-width:700px){.team-card{padding:12px!important}.episode-summary{padding:9px 11px!important}.episode-summary-right{gap:5px!important}}
