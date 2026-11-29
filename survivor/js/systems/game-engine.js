@@ -50,8 +50,8 @@ export function generateEvents(s,tribeId){
  for(let i=0;i<count;i++){const e=pick(eventTypes),p=pick(ps),q=pick(ps.filter(x=>x.id!==p.id));entry.events.push({category:e[0],title:e[1],description:e[2],actor:p.id});if(e[3]==="rel"&&q){const key=[p.id,q.id].sort().join("|"),order=["Enemies","Rivals","Distant","Neutral","Friendly","Close allies","Best friends"],idx=order.indexOf(s.relationships[key]||"Neutral");s.relationships[key]=order[Math.max(0,Math.min(6,idx+e[4]))]}else{const ix={social:3,intuition:6,strategy:2,endurance:1}[e[3]];if(ix!==undefined)p.stats[ix]=Math.max(1,Math.min(10,(+p.stats[ix]||5)+e[4]))}}
  if(ps.length>=3&&Math.random()<.38){
   // Alliances are formed through trust, strategic compatibility and shared positioning—not a random membership roll.
-  const existing= g.alliances.filter(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&(a.members||[]).filter(id=>ps.some(p=>p.id===id)).length>=2);
-  const seedPool=ps.filter(p=>(g.alliances.filter(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded").length<2);
+  const existing=g.alliances.filter(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&(a.members||[]).filter(id=>ps.some(p=>p.id===id)).length>=2);
+  const seedPool=ps.filter(p=>g.alliances.filter(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded").length<2);
   if(seedPool.length>=2){
    const seed=pick(seedPool);
    const candidates=seedPool.filter(p=>p.id!==seed.id).map(p=>{
@@ -71,7 +71,7 @@ export function generateEvents(s,tribeId){
      const counter=!!rival&&Math.random()<.38,secret=Math.random()<.32;
      const kind=members.length===2?"Duo":members.length>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
      const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5)+(+b.stats[6]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)+(+a.stats[6]||5)))[0];
-     const loyalty=Object.fromEntries(members.map(p=>[p.id,Math.max(25,Math.min(95,Math.round(58+members.filter(q=>q.id!==p.id).reduce((n,q)=>n+rel(s,p,q),0)*9+(+p.stats[3]||5)*2+(+p.stats[4]||5))))]));
+     const loyalty=Object.fromEntries(members.map(p=>{const trust=members.filter(q=>q.id!==p.id).reduce((n,q)=>n+rel(s,p,q),0);const value=Math.round(58+trust*9+(+p.stats[3]||5)*2+(+p.stats[4]||5));return [p.id,Math.max(25,Math.min(95,value))]}));
      const sharedTarget=ps.filter(p=>!members.includes(p)).sort((a,b)=>((+b.stats[5]||5)-(+a.stats[5]||5)))[0];
      const alliance={id:"a"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:kind==="Duo"?members.map(p=>p.name.split(" ")[0]).join(" & "):"The "+pick(["Inner Circle","Numbers Game","Final Four","Quiet Majority","New Order","Three's Company","Majority Rules"]),members:members.map(p=>p.id),strengths:Object.fromEntries(members.map(p=>[p.id,loyalty[p.id]>=78?"Core":"Strong"])),status:"Forming",strength:members.length>=Math.ceil(ps.length*.5)?"Strong":"Moderate",leaderId:members.length<=2?null:Math.random()<.24?null:leader.id,secret,type:counter?"Counter-alliance":kind,enemyAllianceIds:counter?[rival.id]:[],formedEpisode:g.episode,loyalty,betrayals:[],decisionHistory:[{episode:g.episode,type:"Formed",reason:members.some(p=>rel(s,seed,p)>=2)?"Built around close relationships":"Formed for shared strategic positioning",targetId:sharedTarget?.id||null}]};
      g.alliances.push(alliance);alliance.everMembers=[...alliance.members];
