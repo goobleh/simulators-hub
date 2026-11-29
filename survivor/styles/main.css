@@ -1140,3 +1140,17 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .relationship-table tbody td:first-child{background:#0b0b0b!important;color:#888!important;width:44px!important;min-width:44px!important;max-width:44px!important;padding:4px!important;vertical-align:middle!important;text-align:center!important;}
 .relationship-table thead th:first-child>*{max-width:100%!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;}
 .relationship-table thead th:first-child img,.relationship-table thead th:first-child .matrix-avatar,.relationship-table thead th:first-child .matrix-avatar-placeholder{width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;object-fit:cover!important;display:block!important;margin:0 auto!important;}
+
+
+/* UNIVERSAL contestant image rule: every portrait/avatar fills its square frame */
+img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster img, .game-portrait img, .game-player img, .game-vote-person img, .confessional-person img, .game-plan-feature img, .final-answer img, .game-ranking img, .final-ranking img, .jury-reveal-card img, .finalist-vote-image img, .winner-portrait img, .juror-chip img, .alliance-history-roster-card img, .history-player-cell img, .alliance-player img, .team-icon img, .tiny-team-icon, .matrix-avatar img, .relationship-table img {
+  object-fit:cover!important;
+  object-position:center!important;
+}
+/* Avatar wrappers stay square and clip all source aspect ratios */
+.avatar, .matrix-avatar, .team-player, .team-preview-roster, .game-portrait, .game-player, .game-vote-person, .confessional-person, .game-plan-feature, .final-answer, .game-ranking, .final-ranking, .jury-reveal-card, .finalist-vote-image, .winner-portrait, .juror-chip, .alliance-history-roster-card, .history-player-cell, .alliance-player, .team-icon, .relationship-table td:first-child, .relationship-table th:not(:first-child) {
+  overflow:hidden!important;
+}
+.avatar img, .matrix-avatar, .team-player img, .team-preview-roster img, .game-portrait img, .game-player img, .game-vote-person img, .confessional-person img, .game-plan-feature img, .final-answer img, .game-ranking img, .final-ranking img, .jury-reveal-card img, .finalist-vote-image img, .winner-portrait img, .juror-chip img, .alliance-history-roster-card img, .history-player-cell img, .alliance-player img, .team-icon img, .relationship-table img {
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:1/1!important;flex:0 0 100%!important;display:block!important;
+}
