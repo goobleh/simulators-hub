@@ -1209,3 +1209,32 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .alliance-history-table .history-cell.history-joined-immune{background:linear-gradient(115deg,#574487 0%,#574487 49.5%,#315f89 50.5%,#315f89 100%)!important;color:#eee7ff!important;}
 .alliance-history-table .history-cell.history-joined-eliminated{background:linear-gradient(115deg,#574487 0%,#574487 49.5%,#783b45 50.5%,#783b45 100%)!important;color:#fff0f1!important;}
 .alliance-history-table .history-cell.history-immune-eliminated{background:linear-gradient(115deg,#315f89 0%,#315f89 49.5%,#783b45 50.5%,#783b45 100%)!important;color:#fff!important;}
+
+
+/* Team preview portraits: fixed square frame, image fills and crops to the edges. */
+.team-preview-roster .team-player{
+  width:100%!important;
+  max-width:90px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+.team-preview-roster .team-player img,
+.team-preview-roster .team-player>img{
+  display:block!important;
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:42px!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  flex:0 0 42px!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0 auto!important;
+  border-radius:6px!important;
+}
