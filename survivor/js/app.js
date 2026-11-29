@@ -64,7 +64,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
  const el=e.target;
  if(el.dataset.setting){state.settings[el.dataset.setting]=el.value;save();render();return}
- if(el.dataset.rangeSetting){const k=el.dataset.rangeSetting;state.settings[k]=Number(el.value);if(k==="castSize"){state.settings.mergeAt=Math.min(state.settings.mergeAt,state.settings.castSize-1);ensureData()}if(k==="tribes")ensureData();save();render();return}
+ if(el.dataset.rangeSetting){const k=el.dataset.rangeSetting;state.settings[k]=Number(el.value);if(k==="castSize"){state.settings.mergeAt=Math.min(state.settings.mergeAt,state.settings.castSize-1);ensureData();if(state.assignment==="random")randomizeTeams(state)}if(k==="tribes"){ensureData();if(state.assignment==="random")randomizeTeams(state)}save();render();return}
  if(el.dataset.settingCheck){state.settings[el.dataset.settingCheck]=el.checked;save();return}
  if(el.dataset.episode!==undefined){state.timeline[+el.dataset.episode][el.dataset.key]=el.value;save();return}
  if(el.dataset.jointSafe!==undefined){state.timeline[+el.dataset.jointSafe].jointSafe=Math.max(0,Number(el.value)||0);save();return}
