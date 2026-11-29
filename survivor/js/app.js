@@ -14,10 +14,10 @@ import {openRelationshipMenu} from "./systems/relationship-system.js";
 import {setActiveNavigation} from "./navigation.js";
 let page="setup";
 function render(scrollTop=true){
- ensureData();save();setActiveNavigation(page);
+ const preservedScroll=window.scrollY;ensureData();save();setActiveNavigation(page);
  const episodeCount=()=>getEpisodeCount(state),episodePhase=(i)=>getEpisodePhase(state,i);
  const pages={setup:()=>renderSetup({state,heading,field,esc,rangeField}),timeline:()=>renderTimeline({state,heading,esc,twistDefs,episodeCount,episodePhase}),cast:()=>renderCast({state,heading,esc,displayName,ARCHETYPES}),teams:()=>renderTeams({state,heading,esc,displayName,safeColor}),relationships:()=>renderRelationships({state,heading,esc,displayName,RELATIONSHIPS,relColor}),game:()=>renderGame({state})};
- document.getElementById("page-content").innerHTML=pages[page]();if(scrollTop)window.scrollTo(0,0);
+ document.getElementById("page-content").innerHTML=pages[page]();if(scrollTop)window.scrollTo(0,0);else{window.scrollTo(0,preservedScroll);requestAnimationFrame(()=>window.scrollTo(0,preservedScroll))}
 }
 function openUrlDialog(target){
  document.querySelector(".url-backdrop")?.remove();
@@ -72,11 +72,11 @@ document.addEventListener("change",e=>{
  if(el.dataset.jointSafe!==undefined){state.timeline[+el.dataset.jointSafe].jointSafe=Math.max(0,Number(el.value)||0);save();return}
  if(el.dataset.player!==undefined){const p=state.cast[+el.dataset.player],k=el.dataset.key;p[k]=el.value;if(k==="archetype"){const a=ARCHETYPES.find(x=>x.name===p.archetype)||ARCHETYPES[0];p.class=a.class;p.stats=[...a.stats]}save();render(false);return}
  if(el.dataset.statPlayer!==undefined){const p=state.cast[+el.dataset.statPlayer];p.stats=p.stats||[5,5,5,5,5,5,5];p.stats[+el.dataset.statIndex]=Number(el.value);const out=document.getElementById("stat-value-"+el.dataset.statPlayer+"-"+el.dataset.statIndex);if(out)out.textContent=el.value;save();return}
- if(el.dataset.team!==undefined){const t=state.teams[+el.dataset.team],k=el.dataset.key;t[k]=el.value;if(k==="name"||k==="label")render();else save();return}
- if(el.dataset.teamColour!==undefined){const t=state.teams[+el.dataset.team];if(!t)return;t[el.dataset.colourPart]=el.value;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render();return}
- if(el.dataset.teamHex!==undefined){const t=state.teams[+el.dataset.teamHex],part=el.dataset.colourPart;if(!t)return;if(/^#[0-9a-fA-F]{6}$/.test(el.value)){t[part]=el.value;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render()}return}
- if(el.dataset.gradient!==undefined){const t=state.teams[+el.dataset.gradient];if(!t)return;t.gradient=el.checked;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render();return}
- if(el.dataset.playerTeam!==undefined){state.cast[+el.dataset.playerTeam].team=el.value;save();render();return}
+ if(el.dataset.team!==undefined){const t=state.teams[+el.dataset.team],k=el.dataset.key;t[k]=el.value;if(k==="name"||k==="label")render(false);else save();return}
+ if(el.dataset.teamColour!==undefined){const t=state.teams[+el.dataset.team];if(!t)return;t[el.dataset.colourPart]=el.value;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render(false);return}
+ if(el.dataset.teamHex!==undefined){const t=state.teams[+el.dataset.teamHex],part=el.dataset.colourPart;if(!t)return;if(/^#[0-9a-fA-F]{6}$/.test(el.value)){t[part]=el.value;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render(false)}return}
+ if(el.dataset.gradient!==undefined){const t=state.teams[+el.dataset.gradient];if(!t)return;t.gradient=el.checked;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render(false);return}
+ if(el.dataset.playerTeam!==undefined){state.cast[+el.dataset.playerTeam].team=el.value;save();render(false);return}
  if(el.dataset.rel!==undefined){state.relationships[el.dataset.rel]=el.value;save();return}
  if(el.dataset.allianceDraft!==undefined){state.allianceDraft=state.allianceDraft||{name:"",members:[],strengths:{},leaderId:""};state.allianceDraft[el.dataset.allianceDraft]=el.value;save();return}
  if(el.dataset.alliance!==undefined){state.alliances[+el.dataset.alliance][el.dataset.key]=el.value;save();return}
