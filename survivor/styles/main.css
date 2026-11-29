@@ -739,3 +739,41 @@ input[type="range"]::-moz-range-thumb{width:12px!important;height:12px!important
 
 /* Use contain for all uploaded portraits so landscape photos are not clipped */
 .player-preview .avatar img,.game-portrait img,.game-player img,.game-vote-person img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.team-player img,.team-preview-roster img{object-fit:contain!important;object-position:center!important}
+
+/* Final correction pass: centre every roster and keep imagery fully framed */
+.game-panel,.game-tribe-panel,.immunity-winner-panel,.finalist-group,.jury-group{padding:20px!important}
+.game-panel-head{padding:0 2px!important;margin-bottom:18px!important}
+.game-portrait-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:16px!important;width:100%!important}
+.game-portrait{width:clamp(90px,18vw,150px)!important;flex:0 1 clamp(90px,18vw,150px)!important;margin:0!important;align-items:center!important;text-align:center!important}
+.game-portrait img,.game-portrait .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important;object-position:center!important;display:block!important}
+.game-roster,.game-player-grid,.game-player-list{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:10px!important;width:100%!important}
+.game-player{justify-content:center!important;text-align:center!important;flex-direction:column!important;align-items:center!important;padding:10px!important}
+.game-player>span:last-child{text-align:center!important}
+.challenge-result{justify-content:center!important;align-items:center!important;flex-direction:column!important;text-align:center!important}
+.challenge-result strong{color:var(--tribe-color,#a8d7b1)!important;text-align:center!important}
+.immunity-winner-panel .game-panel-head h2{color:var(--tribe-color)!important}
+.immunity-winner-panel .game-panel-head{justify-content:center!important}
+.game-event-box{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+.game-events-panel{padding:18px!important}
+.game-events-panel .game-panel-head{justify-content:flex-start!important;margin-bottom:16px!important}
+.game-events-panel .game-event-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.game-events-panel .game-event{padding:16px!important;border-radius:3px!important;background:#151515!important;border:1px solid #292929!important}
+.game-events-panel .game-event h3{margin:8px 0!important}
+.game-events-panel .game-event p{line-height:1.6!important;margin:0!important}
+.game-panel,.game-tribe-panel{padding:22px!important}
+.game-panel-head,.game-tribe-panel>.game-panel-head{padding:0 4px!important}
+.game-vote-stack{gap:12px!important}
+.juror-chip{border-radius:0!important;padding:0!important}
+.juror-chip img,.juror-chip .game-avatar-placeholder{border-radius:2px!important}
+input[type=range]{background:#3a3a3a!important;accent-color:#ddd!important}
+input[type=range]::-webkit-slider-thumb{background:#e6e6e6!important}
+input[type=range]::-moz-range-thumb{background:#e6e6e6!important}
+.stat-slider input[type=range]{background:linear-gradient(to right,var(--stat-colour) 0%,var(--stat-colour) 100%)!important;accent-color:var(--stat-colour)!important}
+.stat-slider input[type=range]::-webkit-slider-thumb{background:var(--stat-colour)!important;box-shadow:0 0 0 1px var(--stat-colour)!important}
+.stat-slider input[type=range]::-moz-range-thumb{background:var(--stat-colour)!important;box-shadow:0 0 0 1px var(--stat-colour)!important}
+.player-preview .avatar{width:76px!important;height:76px!important;flex:0 0 76px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.player-preview .avatar img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.team-preview-roster .team-player{justify-content:center!important;align-items:center!important;text-align:center!important}
+.team-preview-roster .team-player img{width:42px!important;height:42px!important;object-fit:contain!important;object-position:center!important;display:block!important}
+.final-ranking img,.final-ranking .game-avatar-placeholder{object-fit:contain!important;object-position:center!important}
+@media(max-width:600px){.game-events-panel .game-event-list{grid-template-columns:1fr!important}.game-panel,.game-tribe-panel{padding:16px!important}}
