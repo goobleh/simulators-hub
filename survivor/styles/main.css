@@ -1042,3 +1042,8 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .ranking-finalists h2,.ranking-finalists .placement{color:#c79a76!important}
 .jury-group{background:linear-gradient(135deg,#20223c,#171823)!important;border:1px solid #5d64a0!important;border-radius:8px!important;padding:16px!important;margin:0 0 30px!important}
 .jury-group .game-panel-head h2,.jury-group .game-panel-head>span{color:#aeb7f2!important}
+
+.relationship-table thead th:not(:first-child){font-size:0!important;text-align:center!important;vertical-align:middle!important}
+.relationship-table td:first-child .matrix-player-label>span:not(.matrix-avatar-placeholder){display:none!important}
+.relationship-table th:not(:first-child) .matrix-avatar{width:32px!important;height:32px!important;flex:0 0 32px!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:8px!important}
+.relationship-table td:first-child .matrix-avatar,.relationship-table td:first-child .matrix-avatar-placeholder{width:32px!important;height:32px!important;flex:0 0 32px!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:8px!important}
