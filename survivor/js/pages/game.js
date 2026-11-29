@@ -10,8 +10,8 @@ const portraitGrid=(g,ps)=>'<div class="game-portrait-grid">'+ps.map(p=>portrait
 const alliancePortraitGrid=(g,a)=>'<div class="game-portrait-grid alliance-portraits">'+a.members.map(p=>portrait(g,p).replace('<div class="game-portrait">','<div class="game-portrait alliance-member">').replace('<small>'+esc(p?.archetype||"")+'</small>','<small>'+esc(p?.archetype||"")+'</small><small class="alliance-member-strength">'+esc((a.strengths||{})[p.id]||"Moderate")+'</small>').replace('</div>',p.id===a.leaderId?'<span class="alliance-crown" title="Alliance leader">♛</span></div>':'</div>')).join("")+'</div>';
 const playerRow=p=>'<div class="game-player">'+avatar(p)+'<span>'+esc(name(p))+'</span></div>';
 const next=label=>'<div class="game-footer"><button class="btn primary" data-game-next>'+label+' →</button></div>';
-const tribeStyle=t=>' style="--tribe-color:'+esc(t.color||"#55735a")+';border-color:'+esc(t.color||"#55735a")+'55"';
-const tribeTabs=(g,current)=>'<div class="game-tribe-tabs">'+g.eventTribes.map((x,i)=>{const t=tribe(g,x.tribeId);return '<span class="'+(i===current?'active':'')+'" style="--tribe-color:'+esc(t.color)+'">'+esc(t.name)+'</span>'}).join("")+'</div>';
+const tribeStyle=t=>' style="--tribe-color:'+esc(t.color||"#55735a")+' ;--tribe-gradient:'+esc(t.gradient?`linear-gradient(135deg, ${t.color1||t.color}, ${t.color2||"#303030"})`:t.color||"#55735a")+' ;border-color:'+esc(t.color||"#55735a")+'55"';
+const tribeTabs=(g,current)=>'<div class="game-tribe-tabs">'+g.eventTribes.map((x,i)=>{const t=tribe(g,x.tribeId);return '<span class="'+(i===current?'active':'')+'" style="--tribe-color:'+esc(t.color)+' ;--tribe-gradient:'+esc(t.gradient?`linear-gradient(135deg, ${t.color1||t.color}, ${t.color2||"#303030"})`:t.color)+'">'+esc(t.name)+'</span>'}).join("")+'</div>';
 const peopleLine=ps=>'<div class="game-people-line">'+ps.map(p=>'<span>'+avatar(p)+esc(name(p))+'</span>').join("")+'</div>';
 export function renderGame({state}){
  const g=state.game;if(!g)return "";
