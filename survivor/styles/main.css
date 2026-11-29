@@ -929,3 +929,35 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .history-cell.history-defected,.history-cell.history-left{background:#642e35;color:#ffc1c9}
 .history-cell.history-out{background:#252525;color:#777}
 @media(max-width:620px){.game-alliance-row{grid-template-columns:1fr}.alliance-history-roster-card{flex:1 1 130px}}
+
+/* Square portrait slots should crop to fill rather than letterbox */
+.player-preview .avatar{width:76px!important;height:76px!important;overflow:hidden!important}
+.player-preview .avatar img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;display:block!important}
+.team-player img,.team-preview-roster img{width:42px!important;height:42px!important;flex:0 0 42px!important;object-fit:cover!important}
+.game-portrait img,.game-avatar-placeholder{width:clamp(62px,9vw,88px)!important;height:clamp(62px,9vw,88px)!important;flex:0 0 clamp(62px,9vw,88px)!important;object-fit:cover!important}
+.game-portrait strong{font-size:14px!important}
+.game-portrait-grid.alliance-portraits{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:7px!important;overflow:visible!important}
+.game-portrait.alliance-member{width:clamp(48px,6vw,68px)!important;flex:0 0 clamp(48px,6vw,68px)!important}
+.game-portrait.alliance-member img,.game-portrait.alliance-member .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:cover!important}
+.game-portrait.alliance-member strong{font-size:11px!important}.game-portrait.alliance-member small{font-size:8px!important}
+.game-alliance-row{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+.game-alliance-row.alliance-row-compact{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:700px){.game-alliance-row.alliance-row-compact{grid-template-columns:1fr!important}}
+.game-alliance{padding:8px!important;border-radius:5px!important}
+.game-alliance-details{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;flex-wrap:wrap!important}
+.game-alliance-enemies{margin:0!important;text-align:inherit!important;font-size:10px!important;color:#b88c8c!important}
+.relationship-table thead th:first-child{text-align:center!important}.relationship-table tbody td:first-child{padding:5px 9px!important}
+.matrix-player-label{width:100%!important;justify-content:flex-start!important}
+.relationship-table th:first-child,.relationship-table td:first-child{min-width:120px!important;background:#151515!important}
+.team-grid.tribe-count-2,.team-preview.tribe-count-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.team-grid.tribe-count-3,.team-preview.tribe-count-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.team-grid.tribe-count-2>.team-card:nth-child(3),.team-preview.tribe-count-2>.team-preview-item:nth-child(3),.team-grid.tribe-count-3>.team-card:nth-child(4),.team-preview.tribe-count-3>.team-preview-item:nth-child(4),.team-grid.tribe-count-4>.team-card:nth-child(5),.team-preview.tribe-count-4>.team-preview-item:nth-child(5),.team-grid.tribe-count-5>.team-card:nth-child(6),.team-preview.tribe-count-5>.team-preview-item:nth-child(6),.team-grid.tribe-count-6>.team-card:nth-child(7),.team-preview.tribe-count-6>.team-preview-item:nth-child(7){grid-column:1/-1!important}
+.immunity-winner-panel .game-panel-head h2{background-image:var(--tribe-gradient)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.immunity-winner-panel .game-panel-head>span{font-size:12px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important;color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
+.finalist-group{background:linear-gradient(135deg,#292019,#171513)!important;border-color:#74533d!important}
+.final-alliance-history summary:after{content:'⌄';font-size:16px;color:#888;margin-left:8px;transition:transform .2s}.final-alliance-history[open] summary:after{transform:rotate(180deg)}
+.alliance-history-table{border-collapse:separate!important;border-spacing:5px!important}
+.alliance-history-table th,.alliance-history-table td{border:0!important;border-radius:5px!important;text-align:center!important;vertical-align:middle!important;background:#191919!important}
+.alliance-history-table th{background:#222!important}
+.alliance-history-table .history-player-cell{border-radius:6px!important;justify-content:center!important;text-align:center!important;position:static!important;display:flex!important;flex-direction:column!important;gap:4px!important;min-width:100px!important}
+.history-player-cell img,.history-player-cell .game-avatar-placeholder{width:34px!important;height:34px!important;object-fit:cover!important}
