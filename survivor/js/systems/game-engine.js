@@ -53,7 +53,7 @@ export function generateEvents(s,tribeId){
   const existing= g.alliances.filter(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&(a.members||[]).filter(id=>ps.some(p=>p.id===id)).length>=2);
   const seedPool=ps.filter(p=>(g.alliances.filter(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded").length<2);
   if(seedPool.length>=2){
-   const seed=pick(seedPool),seedAlliances=g.alliances.filter(a=>(a.members||[]).includes(seed.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded");
+   const seed=pick(seedPool);
    const candidates=seedPool.filter(p=>p.id!==seed.id).map(p=>{
     const sharedThreat= Math.max(0,(+seed.stats[5]||5)-(+p.stats[5]||5));
     const friendship=rel(s,seed,p);
@@ -67,7 +67,7 @@ export function generateEvents(s,tribeId){
     const members=[seed,...recruitPool.slice(0,size-1).map(x=>x.p)];
     const duplicate=g.alliances.some(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&a.members.length===members.length&&a.members.every(id=>members.some(p=>p.id===id)));
     if(!duplicate){
-     const rival=existing.find(a=>(a.members||[]).some(id=>members.some(p=>p.id===id)&&!members.some(p=>p.id===id&&a.members.includes(id))));
+     const rival=existing.find(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id)&&!members.some(p=>p.id===id)));
      const counter=!!rival&&Math.random()<.38,secret=Math.random()<.32;
      const kind=members.length===2?"Duo":members.length>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
      const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5)+(+b.stats[6]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)+(+a.stats[6]||5)))[0];
