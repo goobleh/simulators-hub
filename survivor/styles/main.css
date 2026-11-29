@@ -704,3 +704,35 @@ body,.topbar{background:#090a0c!important;background-image:none!important}
 .ranking-winner .final-ranking,.ranking-finalists .final-ranking,.ranking-jury .final-ranking{width:auto!important}
 .final-ranking .placement{font-size:16px!important}
 .final-ranking strong{color:#eee!important}
+
+/* Consistent neutral sliders everywhere */
+input[type="range"]{appearance:none!important;-webkit-appearance:none!important;width:100%!important;height:4px!important;border-radius:99px!important;background:#3a3a3a!important;outline:none!important;accent-color:#ddd!important;margin:6px 0!important}
+input[type="range"]::-webkit-slider-thumb{appearance:none!important;-webkit-appearance:none!important;width:14px!important;height:14px!important;border-radius:50%!important;background:#e6e6e6!important;border:2px solid #111!important;box-shadow:0 0 0 1px #777!important}
+input[type="range"]::-moz-range-thumb{width:12px!important;height:12px!important;border-radius:50%!important;background:#e6e6e6!important;border:2px solid #111!important;box-shadow:0 0 0 1px #777!important}
+.stat-slider input[type="range"]{background:#3a3a3a!important;accent-color:#ddd!important}
+.stat-slider input[type="range"]::-webkit-slider-thumb,.stat-slider input[type="range"]::-moz-range-thumb{background:#e6e6e6!important;border-color:#111!important;box-shadow:0 0 0 1px #777!important}
+/* Keep wide source photos inside square frames without cropping */
+.avatar{overflow:hidden;border-radius:6px!important}
+.avatar img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;border-radius:6px!important;display:block!important}
+.team-player img,.team-player-placeholder{object-fit:contain!important;object-position:center!important;border-radius:5px!important}
+.game-portrait img,.game-portrait .game-avatar-placeholder{border-radius:16px!important}
+.game-vote-person img,.game-vote-person .game-avatar-placeholder,.confessional-person img,.confessional-person .game-avatar-placeholder,.game-plan-feature img,.game-plan-feature .game-avatar-placeholder{border-radius:10px!important}
+.team-preview{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start!important;gap:12px!important}
+.team-preview-item{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.12)!important;min-width:0!important}
+.team-preview-item.merge-preview-item{grid-column:1/-1!important;order:99!important;background:rgba(255,255,255,.035)!important}
+.team-preview-roster{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(65px,1fr))!important;justify-content:center!important;justify-items:center!important;align-items:start!important;width:100%!important;max-width:100%!important;gap:8px!important}
+.team-preview-roster .team-player{width:100%!important;max-width:90px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;background:transparent!important;border:0!important;padding:3px!important;margin:0 auto!important;gap:4px!important}
+.team-preview-roster .team-player img,.team-preview-roster .team-player-placeholder{width:42px!important;height:42px!important;flex:0 0 42px!important;object-fit:contain!important;border-radius:6px!important}
+.team-preview-roster .team-player span:last-child{text-align:center!important;overflow-wrap:anywhere!important}
+.team-preview-item>strong,.team-preview-item>span{text-align:center!important;display:block!important}
+.team-preview-item .team-swatch{opacity:.75!important}
+.game-event-box{background:#151515!important;border:1px solid #303030!important;border-radius:8px!important;padding:12px!important;margin:12px 0!important}
+.game-event{background:#1a1a1a!important;border-color:#343434!important}
+.finalist-speeches .final-speech{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important}
+.finalist-speeches blockquote{background:#151515!important;border-left:2px solid #333!important;color:#ccc!important;border-radius:6px!important;padding:14px!important}
+.final-ranking .placement{display:block!important;margin-top:3px!important;font-size:12px!important;color:#aaa!important}
+.ranking-winner .final-ranking img,.ranking-winner .final-ranking .game-avatar-placeholder{border-radius:16px!important}
+.ranking-finalists .final-ranking img,.ranking-finalists .final-ranking .game-avatar-placeholder{border-radius:12px!important}
+.ranking-jury .final-ranking img,.ranking-jury .final-ranking .game-avatar-placeholder{border-radius:8px!important}
+@media(max-width:850px){.team-preview{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:560px){.team-preview{grid-template-columns:repeat(2,minmax(0,1fr))!important}.team-preview-item.merge-preview-item{grid-column:1/-1!important}}
