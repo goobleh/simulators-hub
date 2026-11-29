@@ -1133,3 +1133,10 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 /* Individual immunity: both winner label and castaway name take merge tribe colour */
 .individual-immunity-panel .game-panel-head h2,.individual-immunity-panel .game-portrait strong{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
 .individual-immunity-panel .game-panel-head>span{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
+
+
+/* Relationship matrix: align the corner cell with player headers and unify header backgrounds */
+.relationship-table thead th:first-child{background:#0b0b0b!important;color:#888!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:42px!important;padding:4px!important;vertical-align:middle!important;text-align:center!important;overflow:hidden!important;}
+.relationship-table tbody td:first-child{background:#0b0b0b!important;color:#888!important;width:44px!important;min-width:44px!important;max-width:44px!important;padding:4px!important;vertical-align:middle!important;text-align:center!important;}
+.relationship-table thead th:first-child>*{max-width:100%!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;}
+.relationship-table thead th:first-child img,.relationship-table thead th:first-child .matrix-avatar,.relationship-table thead th:first-child .matrix-avatar-placeholder{width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;object-fit:cover!important;display:block!important;margin:0 auto!important;}
