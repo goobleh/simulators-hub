@@ -1107,3 +1107,25 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .game-portrait.alliance-member>img,.game-portrait.alliance-member>.game-avatar-placeholder{width:clamp(110px,13vw,150px)!important;height:clamp(110px,13vw,150px)!important;flex:0 0 clamp(110px,13vw,150px)!important;aspect-ratio:1/1!important;object-fit:cover!important}
 .finalist-group .game-portrait,.jury-group .game-portrait{width:clamp(76px,9vw,96px)!important;flex:0 0 clamp(76px,9vw,96px)!important}
 .finalist-group .game-portrait img,.finalist-group .game-portrait .game-avatar-placeholder,.jury-group .game-portrait img,.jury-group .game-portrait .game-avatar-placeholder{width:clamp(76px,9vw,96px)!important;height:clamp(76px,9vw,96px)!important;flex:0 0 clamp(76px,9vw,96px)!important;aspect-ratio:1/1!important;object-fit:cover!important}
+
+/* Alliance collapsible member roster: centered portraits + placement category colours */
+.alliance-history-roster{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important;justify-items:center!important;align-items:start!important;gap:9px!important}
+.alliance-history-roster-card{width:100%!important;max-width:150px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:7px!important;padding:9px!important;border-radius:7px!important;box-sizing:border-box!important}
+.alliance-history-roster-card img,.alliance-history-roster-card .game-avatar-placeholder{width:76px!important;height:76px!important;flex:0 0 76px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;margin:0 auto!important}
+.alliance-history-roster-card>div{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:4px!important}
+.alliance-history-roster-card .history-placement{display:block!important;width:100%!important;padding:4px 5px!important;border-radius:5px!important;font-size:9px!important;line-height:1.2!important;text-align:center!important}
+.alliance-history-roster-card:has(.history-placement-winner){background:#342d1b!important;border:1px solid #7a6535!important}
+.alliance-history-roster-card:has(.history-placement-finalist){background:#34271f!important;border:1px solid #75533c!important}
+.alliance-history-roster-card:has(.history-placement-jury){background:#24283b!important;border:1px solid #4b5279!important}
+.alliance-history-roster-card:has(.history-placement-pre-jury){background:#242424!important;border:1px solid #454545!important}
+.alliance-history-roster-card .history-placement-winner{background:#574823!important;color:#f1d785!important}
+.alliance-history-roster-card .history-placement-finalist{background:#60432f!important;color:#e4b995!important}
+.alliance-history-roster-card .history-placement-jury{background:#3a4061!important;color:#c3c9ff!important}
+.alliance-history-roster-card .history-placement-pre-jury{background:#3b3b3b!important;color:#c4c4c4!important}
+/* Alliance table statuses keep their semantic fills */
+.alliance-history-table .history-cell.history-joined{background:#4a3c70!important;color:#d2c1ff!important}
+.alliance-history-table .history-cell.history-in,.alliance-history-table .history-cell.history-solid,.alliance-history-table .history-cell.history-active{background:#214c32!important;color:#a9e2b5!important}
+.alliance-history-table .history-cell.history-immune{background:#27486a!important;color:#b3d8ff!important}
+.alliance-history-table .history-cell.history-eliminated,.alliance-history-table .history-cell.history-defected,.alliance-history-table .history-cell.history-left{background:#642e35!important;color:#ffc1c9!important}
+.alliance-history-table .history-cell.history-joined-immune{background:linear-gradient(135deg,#4a3c70 0 50%,#27486a 50% 100%)!important;color:#d2c1ff!important}
+.alliance-history-table .history-cell.history-joined-eliminated{background:linear-gradient(135deg,#4a3c70 0 50%,#642e35 50% 100%)!important;color:#ffc1c9!important}
