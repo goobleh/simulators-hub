@@ -1129,3 +1129,7 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .alliance-history-table .history-cell.history-eliminated,.alliance-history-table .history-cell.history-defected,.alliance-history-table .history-cell.history-left{background:#642e35!important;color:#ffc1c9!important}
 .alliance-history-table .history-cell.history-joined-immune{background:linear-gradient(135deg,#4a3c70 0 50%,#27486a 50% 100%)!important;color:#d2c1ff!important}
 .alliance-history-table .history-cell.history-joined-eliminated{background:linear-gradient(135deg,#4a3c70 0 50%,#642e35 50% 100%)!important;color:#ffc1c9!important}
+
+/* Individual immunity: both winner label and castaway name take merge tribe colour */
+.individual-immunity-panel .game-panel-head h2,.individual-immunity-panel .game-portrait strong{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
+.individual-immunity-panel .game-panel-head>span{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
