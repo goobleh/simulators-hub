@@ -15,7 +15,8 @@ export function renderSetup({state,heading,field,esc,rangeField}){
  <section class="setup-card setup-format"><div class="section-head"><div><h2>Game format</h2><p>Set the size and structure of the season.</p></div></div><div class="field-grid setup-format-fields">
  ${rangeField("Cast size","castSize",s.castSize,8,40)}
  ${rangeField("Starting tribes","tribes",s.tribes,2,6)}
- ${rangeField("Merge at (players remaining)","mergeAt",s.mergeAt,2,Math.max(2,s.castSize-1))}\n ${rangeField("Jury size","jurySize",Math.min(s.jurySize??7,Math.max(0,s.castSize-(s.finale==="Final 2"?2:3))),0,Math.max(0,s.castSize-(s.finale==="Final 2"?2:3)))}
+ ${rangeField("Merge at (players remaining)","mergeAt",s.mergeAt,2,Math.max(2,s.castSize-1))}
+ ${rangeField("Jury size","jurySize",Math.min(s.jurySize??7,Math.max(0,s.castSize-(s.finale==="Final 2"?2:3))),0,Math.max(0,s.castSize-(s.finale==="Final 2"?2:3)))}
  <div class="field finale-field"><label for="finale">Finale format</label><select id="finale" data-setting="finale">${["Final 2","Final 3"].map(v=>`<option ${s.finale===v?"selected":""}>${v}</option>`).join("")}</select><small class="hint finale-description">${finaleDescription}</small></div>
  </div></section>
  <section class="setup-card setup-events"><div class="section-head"><div><h2>Game events</h2><p>Choose which special exits can happen during the season.</p></div></div><div class="event-options">
