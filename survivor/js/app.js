@@ -17,7 +17,7 @@ function render(){
  ensureData();save();setActiveNavigation(page);
  const episodeCount=()=>getEpisodeCount(state),episodePhase=(i)=>getEpisodePhase(state,i);
  const pages={setup:()=>renderSetup({state,heading,field,esc,rangeField}),timeline:()=>renderTimeline({state,heading,esc,twistDefs,episodeCount,episodePhase}),cast:()=>renderCast({state,heading,esc,displayName,ARCHETYPES}),teams:()=>renderTeams({state,heading,esc,displayName,safeColor}),relationships:()=>renderRelationships({state,heading,esc,displayName,RELATIONSHIPS,relColor}),game:()=>renderGame({state})};
- document.getElementById("page-content").innerHTML=pages[page]();
+ document.getElementById("page-content").innerHTML=pages[page]();window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function openUrlDialog(target){
  document.querySelector(".url-backdrop")?.remove();
@@ -59,8 +59,8 @@ document.addEventListener("click",e=>{
  if(e.target.closest("[data-randomize]")){randomizeTeams(state);render();return}
  const renameAlliance=e.target.closest("[data-rename-alliance]");if(renameAlliance){const a=state.alliances[+renameAlliance.dataset.renameAlliance];if(!a)return;const value=prompt("Rename alliance:",a.name||"");if(value&&value.trim()){a.name=value.trim();save();render()}return}
  const gameRename=e.target.closest("[data-game-rename-alliance]");if(gameRename){const a=state.game?.alliances.find(x=>x.id===gameRename.dataset.gameRenameAlliance);if(!a)return;const value=prompt("Rename alliance:",a.name||"");if(value&&value.trim()){a.name=value.trim();save();render()}return}
- if(e.target.closest("[data-add-alliance]")){const draft=state.allianceDraft||{name:"",members:[],strengths:{}};if(!draft.members?.length){alert("Select at least one castaway for the alliance.");return}const selected=draft.members.map(id=>state.cast.find(p=>p.id===id)).filter(Boolean);if(selected.length>1&&selected.some(p=>p.team!==selected[0].team)){alert("Pre-season alliances must be within one starting tribe. Cross-tribal alliances are not available yet.");return}state.alliances.push({name:draft.name||"Alliance "+(state.alliances.length+1),members:[...draft.members],strengths:{...(draft.strengths||{})},status:"Solid",strength:selected.length>=Math.ceil(state.cast.filter(p=>p.team===selected[0]?.team).length/2)?"Strong":"Moderate",leaderId:selected.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)))[0]?.id});state.allianceDraft={name:"",members:[],strengths:{}};save();render();return}
- const alliancePlayer=e.target.closest("[data-alliance-player]");if(alliancePlayer){const key=alliancePlayer.dataset.alliancePlayer,id=alliancePlayer.dataset.playerId,a=key==="draft"?(state.allianceDraft||(state.allianceDraft={name:"",members:[],strengths:{}})):state.alliances[+key];a.members=a.members||[];a.members=a.members.includes(id)?a.members.filter(x=>x!==id):[...a.members,id];a.strengths=a.strengths||{};save();render();return}
+ if(e.target.closest("[data-add-alliance]")){const draft=state.allianceDraft||{name:"",members:[],strengths:{},leaderId:""};if(!draft.members?.length){alert("Select at least one castaway for the alliance.");return}const selected=draft.members.map(id=>state.cast.find(p=>p.id===id)).filter(Boolean);if(selected.length>1&&selected.some(p=>p.team!==selected[0].team)){alert("Pre-season alliances must be within one starting tribe. Cross-tribal alliances are not available yet.");return}state.alliances.push({name:draft.name||"Alliance "+(state.alliances.length+1),members:[...draft.members],strengths:{...(draft.strengths||{})},status:"Solid",strength:selected.length>=Math.ceil(state.cast.filter(p=>p.team===selected[0]?.team).length/2)?"Strong":"Moderate",leaderId:draft.leaderId||null});state.allianceDraft={name:"",members:[],strengths:{},leaderId:""};save();render();return}
+ const alliancePlayer=e.target.closest("[data-alliance-player]");if(alliancePlayer){const key=alliancePlayer.dataset.alliancePlayer,id=alliancePlayer.dataset.playerId,a=key==="draft"?(state.allianceDraft||(state.allianceDraft={name:"",members:[],strengths:{},leaderId:""})):state.alliances[+key];a.members=a.members||[];a.members=a.members.includes(id)?a.members.filter(x=>x!==id):[...a.members,id];a.strengths=a.strengths||{};save();render();return}
  const ra=e.target.closest("[data-remove-alliance]");if(ra){state.alliances.splice(+ra.dataset.removeAlliance,1);render();return}
 });
 document.addEventListener("change",e=>{
@@ -78,9 +78,9 @@ document.addEventListener("change",e=>{
  if(el.dataset.gradient!==undefined){const t=state.teams[+el.dataset.gradient];if(!t)return;t.gradient=el.checked;const c1=t.color1||"#777777",c2=t.color2||"#303030";t.color=t.gradient?`linear-gradient(135deg, ${c1}, ${c2})`:c1;save();render();return}
  if(el.dataset.playerTeam!==undefined){state.cast[+el.dataset.playerTeam].team=el.value;save();render();return}
  if(el.dataset.rel!==undefined){state.relationships[el.dataset.rel]=el.value;save();return}
- if(el.dataset.allianceDraft!==undefined){state.allianceDraft=state.allianceDraft||{name:"",members:[],strengths:{}};state.allianceDraft[el.dataset.allianceDraft]=el.value;save();return}
+ if(el.dataset.allianceDraft!==undefined){state.allianceDraft=state.allianceDraft||{name:"",members:[],strengths:{},leaderId:""};state.allianceDraft[el.dataset.allianceDraft]=el.value;save();return}
  if(el.dataset.alliance!==undefined){state.alliances[+el.dataset.alliance][el.dataset.key]=el.value;save();return}
- if(el.dataset.strengthAlliance!==undefined){const a=el.dataset.strengthAlliance==="draft"?(state.allianceDraft||(state.allianceDraft={name:"",members:[],strengths:{}})):state.alliances[+el.dataset.strengthAlliance];a.strengths=a.strengths||{};a.strengths[el.dataset.playerId]=el.value;save();return}
+ if(el.dataset.strengthAlliance!==undefined){const a=el.dataset.strengthAlliance==="draft"?(state.allianceDraft||(state.allianceDraft={name:"",members:[],strengths:{},leaderId:""})):state.alliances[+el.dataset.strengthAlliance];a.strengths=a.strengths||{};a.strengths[el.dataset.playerId]=el.value;save();return}
 });
 document.addEventListener("input",e=>{const el=e.target;
  if(el.dataset.rangeSetting){const out=document.getElementById("value-"+el.dataset.rangeSetting);if(out)out.textContent=el.value}
