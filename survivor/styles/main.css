@@ -1269,3 +1269,15 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;
   object-fit:cover!important;display:block!important;margin:0 auto!important;
 }
+
+
+/* Relationship setup alliance picker: compact contestant portraits. */
+.alliance-player-box .alliance-player img{
+  width:24px!important;min-width:24px!important;max-width:24px!important;
+  height:24px!important;min-height:24px!important;max-height:24px!important;
+  flex:0 0 24px!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+}
+.alliance-player-box .alliance-placeholder{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+}
