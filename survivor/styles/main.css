@@ -980,3 +980,43 @@ img{object-fit:contain!important;object-position:center!important;max-width:100%
 .setup-format .range-line input[type="range"]::-webkit-slider-thumb{width:19px!important;height:19px!important;margin-top:-7px!important;background:#e6e6e6!important;border:2px solid #111!important;box-shadow:0 0 0 1px #777!important}
 .setup-format .range-line input[type="range"]::-moz-range-thumb{width:17px!important;height:17px!important;background:#e6e6e6!important;border:2px solid #111!important;box-shadow:0 0 0 1px #777!important}
 .setup-format .range-value{align-self:center}
+
+/* Consolidated fixes: consistent image squares and page UI */
+.team-player img,.team-preview-roster img,.game-portrait img,.game-player img,.game-vote-person img,.confessional-person img,.game-plan-feature img,.final-answer img,.final-ranking img,.jury-reveal-card img,.finalist-vote-image img,.winner-portrait img,.juror-chip img,.alliance-history-roster-card img,.history-player-cell img,.matrix-avatar,.matrix-avatar-placeholder{aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;display:block!important}
+.team-player img,.team-preview-roster img{width:42px!important;height:42px!important;flex:0 0 42px!important}
+.game-portrait img,.game-avatar-placeholder{width:clamp(62px,9vw,88px)!important;height:clamp(62px,9vw,88px)!important;flex:0 0 clamp(62px,9vw,88px)!important;object-fit:contain!important}
+.game-portrait.alliance-member img,.game-portrait.alliance-member .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important}
+.game-tribe-panel .game-portrait img,.game-tribe-panel .game-avatar-placeholder,.immunity-winner-panel .game-portrait img,.immunity-winner-panel .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important}
+.game-events-panel .game-panel-head{justify-content:flex-start!important;text-align:left!important}
+.game-events-panel .game-subtitle{font-size:10px!important;font-weight:700!important;text-align:left!important;letter-spacing:.5px!important;margin:0!important;color:#aaa!important;-webkit-text-fill-color:#aaa!important}
+.relationship-player-header,.matrix-player-label{width:44px!important;min-width:44px!important;max-width:44px!important;padding:4px!important;text-align:center!important;vertical-align:middle!important}
+.relationship-player-header .matrix-avatar,.matrix-player-label .matrix-avatar,.matrix-avatar-placeholder{width:32px!important;height:32px!important;aspect-ratio:1/1!important;flex:0 0 32px!important;object-fit:contain!important;display:block!important;margin:0 auto!important;border-radius:8px!important}
+.matrix-player-label{justify-content:center!important}
+.relationship-table th:first-child,.relationship-table td:first-child{width:44px!important;min-width:44px!important;max-width:44px!important;text-align:center!important}
+.relationship-table th.relationship-player-header{background:#0b0b0b!important}
+.immunity-winner-panel .game-panel-head h2,.immunity-winner-panel .game-panel-head>span,.immunity-winner-panel .game-portrait strong{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important;background:none!important}
+.game-tribe-panel[style*="--tribe-color"] .game-panel-head h2{color:var(--tribe-color)!important;-webkit-text-fill-color:var(--tribe-color)!important}
+.finalist-group{background:transparent!important;border:0!important;box-shadow:none!important}
+.jury-group .game-portrait-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:14px!important}
+.jury-group .game-portrait{width:clamp(70px,9vw,100px)!important;max-width:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:5px!important}
+.jury-group .game-portrait img,.jury-group .game-portrait .game-avatar-placeholder{width:64px!important;height:64px!important;flex:0 0 64px!important;aspect-ratio:1/1!important;object-fit:contain!important;border-radius:8px!important}
+.jury-group .game-portrait strong{font-size:10px!important}.jury-group .game-portrait small{font-size:8px!important;color:#888!important}
+.final-rankings{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important}
+.ranking-group{width:100%!important;padding:16px!important;margin:0!important;gap:12px!important}
+.ranking-group-grid{gap:12px!important}
+.ranking-winner{margin-bottom:10px!important}
+.ranking-finalists{margin-bottom:18px!important}
+.ranking-jury{margin-bottom:26px!important}
+.ranking-everyone{margin-bottom:0!important}
+.ranking-winner .final-ranking,.ranking-finalists .final-ranking,.ranking-jury .final-ranking,.ranking-everyone .final-ranking{margin:0!important}
+.alliance-history-roster{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important;gap:8px!important;margin:0 0 12px!important}
+.alliance-history-roster-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;gap:5px!important;padding:8px!important;min-width:0!important;max-width:none!important;flex:initial!important;background:#191919!important;border:0!important;border-radius:5px!important}
+.alliance-history-roster-card img,.alliance-history-roster-card .game-avatar-placeholder{width:64px!important;height:64px!important;flex:0 0 64px!important;aspect-ratio:1/1!important;object-fit:contain!important}
+.alliance-history-roster-card>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
+.alliance-history-table{border-collapse:separate!important;border-spacing:5px!important;table-layout:fixed!important}
+.alliance-history-table th,.alliance-history-table td{padding:6px!important;border:0!important;border-radius:5px!important;text-align:center!important;vertical-align:middle!important;background:#191919!important;white-space:normal!important}
+.alliance-history-table th{background:#191919!important;color:#aaa!important}
+.alliance-history-table .history-player-cell{min-width:74px!important;width:74px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;background:#191919!important;border-radius:5px!important;position:static!important}
+.history-cell{display:block!important;min-width:42px!important;width:100%!important;height:100%!important;background:#191919!important;border-radius:5px!important;padding:7px 4px!important;color:#ddd!important}
+.history-cell.history-joined,.history-cell.history-joined-immune,.history-cell.history-joined-eliminated,.history-cell.history-immune,.history-cell.history-eliminated,.history-cell.history-in,.history-cell.history-out,.history-cell.history-defected,.history-cell.history-left{background:#191919!important;color:#ddd!important}
+@media(max-width:600px){.alliance-history-roster{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important}.alliance-history-roster-card img,.alliance-history-roster-card .game-avatar-placeholder{width:52px!important;height:52px!important;flex-basis:52px!important}}
