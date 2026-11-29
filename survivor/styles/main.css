@@ -1168,3 +1168,10 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .game-alliance-member-count{order:0!important;}
 
 .challenge-winner-grid .game-portrait small{display:block!important;color:#aaa!important;font-size:10px!important;text-align:center!important;margin-top:4px!important;}
+
+/* Compact alliance portraits so larger groups fit with fewer wrapped rows. */
+.game-alliance .alliance-portraits{gap:6px!important;}
+.game-alliance .alliance-portraits .game-portrait{width:clamp(48px,6vw,72px)!important;flex:0 0 clamp(48px,6vw,72px)!important;max-width:72px!important;padding:2px!important;}
+.game-alliance .alliance-portraits .game-portrait>img,.game-alliance .alliance-portraits .game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;}
+.game-alliance .alliance-portraits .game-portrait strong{font-size:9px!important;line-height:1.15!important;}
+.game-alliance .alliance-portraits .game-portrait small{font-size:7px!important;line-height:1.1!important;}
