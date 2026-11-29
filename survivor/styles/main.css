@@ -604,3 +604,27 @@ body,.topbar{background:#090a0c!important;background-image:none!important}
 .plan-target span{font-size:10px;color:#888;line-height:1.5}
 .plan-meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:9px;color:#999}
 .plan-meta b{color:#ccc;font-weight:600}
+
+/* Team preview: starting tribes share first row; merge is reserved at bottom */
+.team-preview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.team-preview-item.merge-preview-item{grid-column:1/-1!important;order:99!important}
+.team-preview-item .team-swatch{height:4px!important;margin:0 0 12px!important}
+.team-preview-item strong{font-size:14px!important}
+.team-preview-item>span{font-size:10px!important;color:#888!important}
+.team-preview-roster{justify-content:center!important}
+@media(max-width:600px){.team-preview{grid-template-columns:1fr!important}.team-preview-item.merge-preview-item{grid-column:1!important}}
+.page-heading p,.game-heading p{display:none!important}
+/* Unboxed, centered contestant portraits; no coloured edge accents */
+.game-tribe-panel{border-left:0!important}
+.game-tribe-panel .game-panel-head{display:flex!important;flex-direction:column!important;gap:5px!important;align-items:center!important;text-align:center!important}
+.game-tribe-panel .game-panel-head h2{font-size:22px!important;color:var(--tribe-color,#ddd)!important}
+.game-tribe-panel .game-panel-head>span{font-size:10px!important;color:#888!important}
+.game-tribe-panel .game-portrait-grid{justify-content:center!important;justify-items:center!important}
+.game-tribe-panel .game-portrait{width:100%!important;max-width:150px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+.game-tribe-panel .game-portrait>img,.game-tribe-panel .game-portrait>.game-avatar-placeholder{width:100%!important;max-width:150px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border:0!important;border-radius:0!important}
+.game-tribe-panel .game-portrait strong{display:block!important;text-align:center!important;font-size:11px!important;color:var(--tribe-color,#ddd)!important}
+.game-tribe-panel .game-portrait small{display:block!important;text-align:center!important;font-size:9px!important;color:#888!important}
+.compact-voting-plan .plan-icon{display:inline-block;width:15px;margin-right:5px;text-align:center;color:#999!important;font-style:normal;font-size:12px}
+.compact-voting-plan .plan-target strong{display:flex;align-items:center}
+.compact-voting-plan .plan-meta{align-items:center}
+.compact-voting-plan .plan-meta span{display:flex;align-items:center;gap:3px}
