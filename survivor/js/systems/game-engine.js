@@ -52,21 +52,24 @@ export function generateEvents(s,tribeId){
   const eligible=ps.filter(p=>!g.alliances.some(a=>(a.members||[]).includes(p.id)&&a.status!=="Dissolved"));
   if(eligible.length>=2){
    const size=Math.random()<.55?2:Math.min(eligible.length,Math.random()<.5?3:Math.max(2,Math.ceil(eligible.length*.55)));
-   const members=eligible.slice().sort(()=>Math.random()-.5).slice(0,size);
+   const seed=pick(eligible),pool=eligible.filter(p=>p.id!==seed.id).sort((a,b)=>{const score=p=>rel(s,seed,p)*2.2+(+p.stats[3]||5)*.15+(+p.stats[2]||5)*.1+Math.random();return score(b)-score(a)}),members=[seed,...pool.slice(0,size-1)];
    const rival=g.alliances.find(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&a.status!=="Dissolved");
    const counter=!!rival&&Math.random()<.28,secret=Math.random()<.3;
    const kind=size===2?"Duo":size>=Math.ceil(ps.length*.5)?"Majority":"Alliance";
    const leader=members.slice().sort((a,b)=>((+b.stats[2]||5)+(+b.stats[3]||5))-((+a.stats[2]||5)+(+a.stats[3]||5)))[0];
-   const alliance={id:"a"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:kind==="Duo"?members.map(p=>p.name.split(" ")[0]).join(" & "):"The "+pick(["Inner Circle","Numbers Game","Final Four","Quiet Majority","New Order","Three's Company"]),members:members.map(p=>p.id),strengths:Object.fromEntries(members.map(p=>[p.id,"Strong"])),status:"Forming",strength:size>=Math.ceil(ps.length*.5)?"Strong":"Moderate",leaderId:Math.random()<.32?null:leader.id,secret,type:counter?"Counter-alliance":kind,enemyAllianceIds:counter?[rival.id]:[],formedEpisode:g.episode};
+   const loyalty=Object.fromEntries(members.map(p=>[p.id,Math.max(35,Math.min(95,Math.round(62+members.filter(q=>q.id!==p.id).reduce((n,q)=>n+rel(s,p,q),0)*7+(+p.stats[3]||5)*2)))]));
+   const alliance={id:"a"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:kind==="Duo"?members.map(p=>p.name.split(" ")[0]).join(" & "):"The "+pick(["Inner Circle","Numbers Game","Final Four","Quiet Majority","New Order","Three's Company"]),members:members.map(p=>p.id),strengths:Object.fromEntries(members.map(p=>[p.id,"Strong"])),status:"Forming",strength:size>=Math.ceil(ps.length*.5)?"Strong":"Moderate",leaderId:Math.random()<.32?null:leader.id,secret,type:counter?"Counter-alliance":kind,enemyAllianceIds:counter?[rival.id]:[],formedEpisode:g.episode,loyalty,betrayals:[],decisionHistory:[]};
    g.alliances.push(alliance);alliance.everMembers=[...alliance.members];if(counter){rival.enemyAllianceIds=rival.enemyAllianceIds||[];rival.enemyAllianceIds.push(alliance.id)}
-   entry.events.push({category:"Alliance",title:secret?"A secret alliance forms":counter?"A counter-alliance forms":"A new alliance forms",description:members.map(p=>p.name.split(" ")[0]).join(", ")+(secret?" quietly form a secret "+kind.toLowerCase()+".":counter?" band together to challenge "+(rival.name||"a rival alliance")+".":" agree to work together as a "+kind.toLowerCase()+".")+" Members are already discussing how to protect their numbers.",allianceId:alliance.id});
   }
  }
  const localAlliances=g.alliances.filter(a=>(a.members||[]).some(id=>ps.some(p=>p.id===id))&&a.status!=="Dissolved");
- if(localAlliances.length&&Math.random()<.22){const a=pick(localAlliances),members=a.members.filter(id=>ps.some(p=>p.id===id));if(members.length>=2){
+ if(localAlliances.length){localAlliances.forEach(a=>adjustAllianceLoyalty(s,a));const a=pick(localAlliances),members=a.members.filter(id=>ps.some(p=>p.id===id));if(members.length>=2){
   if(a.status==="Forming")a.status="Solid";
-  if(Math.random()<.45){a.status="Fracturing";const defector=pick(members),p=g.cast.find(x=>x.id===defector);a.members=a.members.filter(x=>x!==defector);if(a.leaderId===defector)a.leaderId=a.members[0];if(a.members.length<2)a.status="Dissolved";entry.events.push({category:"Alliance",title:a.status==="Dissolved"?"An alliance dissolves":"An alliance begins to fracture",description:(p?.name||"A member")+" quietly distances themselves from "+(a.name||"their alliance")+" after disagreements over strategy."+(a.status==="Dissolved"?" The group falls apart completely.":" Their loyalty is now uncertain."),allianceId:a.id})}
-  else {a.status="Solid";entry.events.push({category:"Alliance",title:"Alliance loyalty is tested",description:(a.name||"The alliance")+" debates its next move, but its members decide to stay together for now.",allianceId:a.id})}
+  const candidate=members.map(id=>({id,p:g.cast.find(x=>x.id===id),loyalty:allianceLoyalty(a,id)})).sort((x,y)=>x.loyalty-y.loyalty)[0];
+  const poorRelationships=candidate&&allianceRelAverage(s,candidate.p,members)<-.4;
+  const defectionChance=poorRelationships?Math.max(.12,.42-candidate.loyalty/250):Math.max(.025,.16-candidate.loyalty/500);
+  if(candidate&&Math.random()<defectionChance){a.status="Fracturing";a.betrayals=a.betrayals||[];a.betrayals.push({episode:g.episode,playerId:candidate.id,reason:poorRelationships?"Low relationship trust within alliance":"Strategic disloyalty"});a.members=a.members.filter(x=>x!==candidate.id);if(a.leaderId===candidate.id)a.leaderId=a.members[0]||null;if(a.members.length<2)a.status="Dissolved";a.loyalty[candidate.id]=Math.max(0,a.loyalty[candidate.id]-25)}
+  else a.status="Solid";
  }}
  entry.confessionals=ps.map(p=>{const other=ps.find(q=>q.id!==p.id&&rel(s,p,q)!==0);return {playerId:p.id,quote:other?(rel(s,p,other)>0?"I feel like "+(other.name||"they")+" and I are starting to trust each other. That could be important.":"I'm not completely sure where "+(other.name||"they")+" stands with me, and I don't love that."):"I'm keeping my options open. It's still early, and I don't want to show all my cards."}});
 }
