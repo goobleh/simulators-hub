@@ -1424,3 +1424,56 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   font-size:10px!important;line-height:1.25!important;
   text-align:center!important;margin-top:4px!important;
 }
+
+
+/* FINAL TRIBAL COUNCIL: larger finalist cards and consistent, square-edged jury cards. */
+.game-tribe-panel.finalist-group .game-portrait-grid{
+  grid-template-columns:repeat(auto-fill,minmax(170px,220px))!important;
+  justify-content:center!important;gap:24px!important;
+}
+.game-tribe-panel.finalist-group .game-portrait{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:7px!important;
+  width:220px!important;max-width:220px!important;min-width:0!important;
+  min-height:220px!important;padding:12px!important;
+  background:#0b120d!important;border:1px solid #344438!important;
+  border-radius:8px!important;text-align:center!important;
+}
+.game-tribe-panel.finalist-group .game-portrait>img,
+.game-tribe-panel.finalist-group .game-portrait>.game-avatar-placeholder{
+  display:block!important;width:170px!important;height:170px!important;
+  min-width:170px!important;max-width:170px!important;
+  min-height:170px!important;max-height:170px!important;
+  flex:0 0 170px!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+}
+.game-tribe-panel.jury-group .game-portrait-grid{
+  grid-template-columns:repeat(auto-fill,minmax(112px,124px))!important;
+  justify-content:center!important;gap:14px!important;
+}
+.game-tribe-panel.jury-group .game-portrait{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:6px!important;
+  width:124px!important;max-width:124px!important;min-width:0!important;
+  min-height:142px!important;padding:9px!important;
+  background:#0b120d!important;border:1px solid #344438!important;
+  border-radius:8px!important;text-align:center!important;
+}
+.game-tribe-panel.jury-group .game-portrait>img,
+.game-tribe-panel.jury-group .game-portrait>.game-avatar-placeholder{
+  display:block!important;width:88px!important;height:88px!important;
+  min-width:88px!important;max-width:88px!important;
+  min-height:88px!important;max-height:88px!important;
+  flex:0 0 88px!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+}
+
+/* Jury questioning: keep the juror portrait compact beside their name. */
+.game-plan-feature>img,
+.game-plan-feature>.game-avatar-placeholder{
+  display:block!important;width:28px!important;height:28px!important;
+  min-width:28px!important;max-width:28px!important;
+  min-height:28px!important;max-height:28px!important;
+  flex:0 0 28px!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+}
