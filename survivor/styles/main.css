@@ -2022,3 +2022,66 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   background:transparent!important;border:0!important;padding:0!important;min-width:0!important;
 }
 .final-alliance-history .alliance-history-table td.history-cell{min-width:34px!important;text-align:center!important;vertical-align:middle!important;}
+
+/* RELATIONSHIP MATRIX: portrait-only axes, square cells, bottom pill legend. */
+.relationship-matrix-card .relationship-matrix-fit{overflow:auto!important;width:100%!important}
+.relationship-matrix-card .relationship-table{border-collapse:separate!important;border-spacing:2px!important;table-layout:fixed!important;min-width:0!important;width:100%!important}
+.relationship-matrix-card .relationship-table .matrix-corner-cell{width:clamp(36px,6vw,66px)!important;min-width:clamp(36px,6vw,66px)!important;max-width:clamp(36px,6vw,66px)!important;background:transparent!important}
+.relationship-matrix-card .relationship-table .matrix-axis-cell{width:auto!important;min-width:0!important;max-width:none!important;padding:2px!important;background:#111!important}
+.relationship-matrix-card .relationship-table thead .matrix-axis-cell{height:auto!important;position:static!important}
+.relationship-matrix-card .relationship-table tbody .matrix-axis-cell{position:sticky!important;left:0!important;z-index:2!important}
+.relationship-matrix-card .matrix-player-label{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;aspect-ratio:1/1!important;overflow:hidden!important}
+.relationship-matrix-card .matrix-avatar{display:block!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:2px!important}
+.relationship-matrix-card .matrix-avatar-empty{display:grid!important;place-items:center!important;background:#202020!important;color:#aaa!important;font-size:12px!important}
+.relationship-matrix-card .relationship-cell,.relationship-matrix-card .diagonal-cell{width:auto!important;min-width:0!important;max-width:none!important;aspect-ratio:1/1!important;height:auto!important;padding:0!important;font-size:0!important;line-height:0!important;border-radius:2px!important}
+.relationship-matrix-card .diagonal-cell{background:#101010!important}
+.relationship-matrix-card .relationship-legend.compact{display:flex!important;justify-content:center!important;gap:7px!important;flex-wrap:wrap!important;margin:10px 0 2px!important}
+.relationship-matrix-card .relationship-legend.compact>span{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:36px!important;padding:6px 11px!important;border-radius:999px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.2px!important;border:1px solid #ffffff22!important}
+.relationship-matrix-card .relationship-legend.compact .legend-dot{display:none!important}
+
+/* TRIBE/ALLIANCE overview selectors were applied to the heading, not its parent. Scope through the active heading. */
+body:has(.game-heading.game-stage-tribes) .game-alliance-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:100%!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;padding:14px!important;margin:0!important;border:1px solid #29372d!important;border-radius:8px!important;background:#0b110c!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;margin:0 0 12px!important;padding:0!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance-title strong{font-size:17px!important;line-height:1.25!important;color:#fff!important;min-width:0!important;overflow-wrap:anywhere!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:10px!important;width:100%!important;margin:0!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits .game-portrait{display:flex!important;flex:0 0 clamp(88px,9vw,112px)!important;width:clamp(88px,9vw,112px)!important;max-width:112px!important;min-width:0!important;align-items:center!important;text-align:center!important;padding:0!important;gap:5px!important;border:0!important;border-radius:0!important;background:transparent!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-photo-wrap{display:block!important;width:100%!important;aspect-ratio:1/1!important;position:relative!important;overflow:hidden!important;border-radius:7px!important;background:#17241a!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits img,body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits .game-avatar-placeholder{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits strong{font-size:11px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits small{font-size:9px!important;line-height:1.2!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance-details{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:5px 7px!important;width:100%!important;margin:12px 0 0!important;padding-top:10px!important;border-top:1px solid #26352a!important;text-align:center!important;font-size:10px!important;line-height:1.4!important}
+body:has(.game-heading.game-stage-tribes) .game-alliance-details>span{display:inline!important;width:auto!important;margin:0!important;padding:0!important;white-space:normal!important}
+@media(max-width:700px){body:has(.game-heading.game-stage-tribes) .game-alliance-row{grid-template-columns:1fr!important}}
+
+/* Restore reliable tribe gradients even when later theme overrides set solid text colours. */
+.game-tribe-panel[style*="--tribe-gradient"] .game-panel-head h2,
+.immunity-winner-panel[style*="--tribe-gradient"] .game-panel-head h2,
+.game-tribe-tabs span[style*="--tribe-gradient"]{
+ background-image:var(--tribe-gradient)!important;background-size:100% 100%!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+
+/* FTC: mirror contestant overview—no surrounding boxes, centred portraits, equal portrait sizing. */
+body:has(.game-heading.game-stage-finalists) .finalist-group,
+body:has(.game-heading.game-stage-finalists) .jury-group{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0 0 24px!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-panel-head,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-panel-head{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;margin:0 0 14px!important}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait-grid,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;gap:16px!important;width:100%!important;margin:0 auto!important}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;gap:5px!important;width:clamp(90px,18vw,150px)!important;flex:0 1 clamp(90px,18vw,150px)!important;max-width:150px!important}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait>img,
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait>.game-avatar-placeholder,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>img,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>.game-avatar-placeholder{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;max-width:none!important;object-fit:cover!important;object-position:center!important;border-radius:0!important}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait strong,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait strong{display:block!important;font-size:11px!important;text-align:center!important}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait small,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait small{display:none!important}
+
+/* Jury-vote reveal: juror thumbnail must remain fully visible inside its chip. */
+.jury-reveal-card .finalist-vote-image{position:relative!important;overflow:visible!important;padding:0 0 0 0!important}
+.jury-reveal-card .juror-chip{position:absolute!important;right:-10px!important;bottom:-10px!important;width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important;min-height:46px!important;max-height:46px!important;overflow:visible!important;border:2px solid #151515!important;border-radius:50%!important;z-index:2!important}
+.jury-reveal-card .juror-chip img,.jury-reveal-card .juror-chip .game-avatar-placeholder{display:block!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;overflow:hidden!important}
