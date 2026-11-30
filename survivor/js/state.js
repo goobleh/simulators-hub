@@ -9,7 +9,9 @@ export function ensureData(){
  state.teams=Array.isArray(state.teams)?state.teams:[];
  state.timeline=Array.isArray(state.timeline)?state.timeline:[];
  state.alliances=Array.isArray(state.alliances)?state.alliances:[];
- state.relationships=state.relationships||{};\n const relationshipAliases={"Best friends":"Ride or die","Close allies":"Close friend","Friendly":"Friend","Distant":"Distrust","Rivals":"Enemies"};\n Object.keys(state.relationships).forEach(key=>{const value=state.relationships[key];if(relationshipAliases[value])state.relationships[key]=relationshipAliases[value]});
+ state.relationships=state.relationships||{}; 
+ const relationshipAliases={"Best friends":"Ride or die","Close allies":"Close friend","Friendly":"Friend","Distant":"Distrust","Rivals":"Enemies"};
+ Object.keys(state.relationships).forEach(key=>{const value=state.relationships[key];if(relationshipAliases[value])state.relationships[key]=relationshipAliases[value]});
  const n=Number(state.settings.castSize)||18;
  while(state.cast.length<n){const i=state.cast.length;state.cast.push({id:crypto.randomUUID(),name:"",nicknameOn:false,nickname:"",image:"",gender:i%2===0?"Female":"Male",archetype:"The Balanced",class:"All-rounder",stats:[5,5,5,5,5,5,5],team:""})}state.cast.forEach((p,i)=>{if(!p.gender)p.gender=i%2===0?"Female":"Male";else if(p.gender==="Woman")p.gender="Female";else if(p.gender==="Man")p.gender="Male"});
  if(state.cast.length>n)state.cast=state.cast.slice(0,n);
