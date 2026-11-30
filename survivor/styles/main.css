@@ -1902,3 +1902,30 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   }
 }
 
+/* CONTESTANT OVERVIEW ONLY: force cast portraits to fill their square frames. */
+.contestant-overview-panel .challenge-winner-grid .game-portrait,
+.contestant-overview-panel .game-portrait{
+  width:clamp(90px,12vw,130px)!important;
+  flex:0 0 clamp(90px,12vw,130px)!important;
+  min-width:0!important;
+}
+.contestant-overview-panel .game-portrait>.cast-portrait,
+.contestant-overview-panel .game-portrait>img,
+.contestant-overview-panel .game-portrait>.game-avatar-placeholder{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:clamp(90px,12vw,130px)!important;
+  min-width:clamp(90px,12vw,130px)!important;
+  max-width:clamp(90px,12vw,130px)!important;
+  height:clamp(90px,12vw,130px)!important;
+  min-height:clamp(90px,12vw,130px)!important;
+  max-height:clamp(90px,12vw,130px)!important;
+  flex:0 0 clamp(90px,12vw,130px)!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+}
+.contestant-overview-panel .game-portrait{overflow:visible!important;}
+
