@@ -7,3 +7,4 @@ export function renderRelationships({state,heading,esc,displayName,RELATIONSHIPS
  return heading("05 / SOCIAL GAME","Relationships","Tap a cell to edit. Alliances below.",'<button class="btn danger" data-clear-all>Clear</button>')+
  `<section class="setup-card relationship-matrix-card"><div class="section-head"><div><h2>Relationship matrix</h2></div></div><div class="relationship-legend compact matrix-legend-top">${legend.map(([name,symbol,color,text])=>`<span style="background:${color};color:${text}">${symbol} ${name}</span>`).join("")}</div>${matrix}</section>`+${alliance}
 }
+ 
