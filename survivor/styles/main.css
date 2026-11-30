@@ -2172,3 +2172,20 @@ body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits .ga
 body:has(.game-heading.game-stage-tribes) .game-alliance-details{color:#aaa!important;border-top:1px solid #444!important;font-size:12px!important;gap:6px 9px!important;margin-top:14px!important;padding-top:12px!important;}
 body:has(.game-heading.game-stage-tribes) .game-alliance-details b{color:#ddd!important;}
 @media(max-width:700px){body:has(.game-heading.game-stage-tribes) .game-alliance-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}body:has(.game-heading.game-stage-tribes) .game-alliance{padding:10px!important;}body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits{gap:8px!important;}body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits .game-portrait strong{font-size:12px!important;}body:has(.game-heading.game-stage-tribes) .game-alliance .alliance-portraits .game-portrait small{font-size:10px!important;}}
+
+
+/* FINAL TRIBAL COUNCIL refinements: finale counter, clean finalist tiles, quieter jury and consistent finale history cells. */
+body:has(.game-heading.game-stage-finalists) .finalist-group{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group{background:rgba(185,165,255,.025)!important;border:1px solid rgba(185,165,255,.045)!important;border-radius:8px!important;box-shadow:none!important;padding:14px!important;}
+body:has(.game-heading.game-stage-finalists) .finalist-group .game-portrait,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{width:clamp(64px,7vw,82px)!important;min-width:clamp(64px,7vw,82px)!important;max-width:82px!important;flex:0 0 clamp(64px,7vw,82px)!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>img,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>.game-avatar-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;max-width:none!important;object-fit:cover!important;object-position:center!important;border-radius:0!important;}
+.final-alliance-history .alliance-history-table th:last-child{background:#191919!important;color:#aaa!important;border:0!important;}
+.final-alliance-history .alliance-history-table td.history-finale{background:#191919!important;color:#eee!important;border:0!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-guest{background:#dedede!important;color:#333!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-jury{background:#8d91ce!important;color:#17172a!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-finalist{background:#b8865a!important;color:#21160e!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-winner{background:#c7a84b!important;color:#211a08!important;font-weight:900!important;}
+@media(max-width:600px){body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{width:64px!important;min-width:64px!important;max-width:64px!important;flex-basis:64px!important;}}
