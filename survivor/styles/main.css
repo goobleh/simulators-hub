@@ -1941,3 +1941,36 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   object-fit:cover!important;object-position:center!important;
 }
 .game-tribe-panel:has(.game-events-panel) + .game-panel .confessional-person{gap:6px!important;}
+
+
+/* TRIBE OVERVIEWS: alliance heading left; metrics centred in one uninterrupted row. */
+.game-stage-tribes .game-alliance .game-alliance-title{
+  display:flex!important;justify-content:flex-start!important;align-items:center!important;
+  width:100%!important;text-align:left!important;padding:0 90px 0 4px!important;
+}
+.game-stage-tribes .game-alliance .game-alliance-title strong{
+  flex:0 1 auto!important;width:auto!important;margin:0!important;
+  text-align:left!important;font-size:21px!important;line-height:1.2!important;
+}
+.game-stage-tribes .game-alliance .game-alliance-details{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;
+  gap:5px!important;width:100%!important;max-width:100%!important;
+  margin:10px auto 0!important;padding:0!important;
+  text-align:center!important;white-space:nowrap!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+}
+.game-stage-tribes .game-alliance .game-alliance-details>span{
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;width:auto!important;margin:0!important;
+  padding:0!important;white-space:nowrap!important;
+  text-align:center!important;line-height:1.2!important;
+}
+.game-stage-tribes .game-alliance .game-alliance-details .alliance-detail-separator{
+  display:inline-block!important;flex:0 0 auto!important;margin:0 1px!important;
+  line-height:1!important;
+}
+.game-stage-tribes .game-alliance .game-alliance-details .game-alliance-enemies{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  margin:0!important;white-space:nowrap!important;text-align:center!important;
+}
