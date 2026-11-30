@@ -2189,3 +2189,11 @@ body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>.game-av
 .final-alliance-history .alliance-history-table td.history-finale.history-finalist{background:#b8865a!important;color:#21160e!important;}
 .final-alliance-history .alliance-history-table td.history-finale.history-winner{background:#c7a84b!important;color:#211a08!important;font-weight:900!important;}
 @media(max-width:600px){body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{width:64px!important;min-width:64px!important;max-width:64px!important;flex-basis:64px!important;}}
+
+/* FINALE HISTORY CELLS: match the table's exact shared cell shape; only placement colours differ. */
+.final-alliance-history .alliance-history-table th:last-child{background:#191919!important;color:#aaa!important;border:0!important;border-radius:5px!important;padding:6px!important;}
+.final-alliance-history .alliance-history-table td.history-finale{border:0!important;border-radius:5px!important;padding:7px 4px!important;min-width:42px!important;width:100%!important;height:100%!important;white-space:normal!important;text-align:center!important;vertical-align:middle!important;font-weight:inherit!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-guest{background:#dedede!important;color:#333!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-jury{background:#8d91ce!important;color:#17172a!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-finalist{background:#b8865a!important;color:#21160e!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-winner{background:#c7a84b!important;color:#211a08!important;font-weight:900!important;}
