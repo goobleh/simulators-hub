@@ -4,7 +4,7 @@ import {renderSetup} from "./pages/setup.js";
 import {renderTimeline} from "./pages/timeline.js";
 import {renderCast} from "./pages/cast.js";
 import {renderTeams} from "./pages/teams.js";
-import {renderRelationships} from "./pages/relationships.js";
+import {renderRelationships} from "./pages/relationships.js"; 
 import {renderGame} from "./pages/game.js";
 import {startSeason,advance} from "./systems/game-engine.js";
 import {esc,heading,field,rangeField,displayName,safeColor,relColor} from "./utils.js";
