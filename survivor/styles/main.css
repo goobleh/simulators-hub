@@ -1709,3 +1709,89 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   font-weight:700!important;
   letter-spacing:.35px!important;
 }
+
+
+/* Final Tribal Council opening roster: use the same full castaway portraits as contestant overview. */
+.finalist-group .game-portrait-grid,
+.jury-group .game-portrait-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fill,minmax(110px,130px))!important;
+  justify-content:center!important;
+  justify-items:center!important;
+  align-items:start!important;
+  gap:18px 16px!important;
+  width:100%!important;
+}
+.finalist-group .game-portrait,
+.jury-group .game-portrait{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:130px!important;
+  max-width:130px!important;
+  min-width:0!important;
+  flex:0 0 130px!important;
+  gap:5px!important;
+  padding:4px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+}
+.finalist-group .game-portrait>img,
+.finalist-group .game-portrait>.game-avatar-placeholder,
+.jury-group .game-portrait>img,
+.jury-group .game-portrait>.game-avatar-placeholder{
+  display:block!important;
+  width:122px!important;
+  min-width:122px!important;
+  max-width:122px!important;
+  height:122px!important;
+  min-height:122px!important;
+  max-height:122px!important;
+  flex:0 0 122px!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.finalist-group .game-portrait strong,
+.jury-group .game-portrait strong{
+  display:block!important;
+  font-size:12px!important;
+  line-height:1.25!important;
+  text-align:center!important;
+}
+.finalist-group .game-portrait small,
+.jury-group .game-portrait small{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+  color:#999!important;
+  text-align:center!important;
+}
+
+/* Keep the jury container present, but make it much quieter than the finalist section. */
+.jury-group{
+  background:rgba(18,19,27,.28)!important;
+  border:1px solid rgba(105,111,153,.16)!important;
+  border-radius:8px!important;
+  padding:16px!important;
+  box-shadow:none!important;
+}
+.jury-group .game-panel-head h2{color:#c0c3d9!important}
+.jury-group .game-panel-head>span{color:#777!important}
+@media(max-width:600px){
+  .finalist-group .game-portrait-grid,
+  .jury-group .game-portrait-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))!important;gap:14px 8px!important}
+  .finalist-group .game-portrait,
+  .jury-group .game-portrait{width:100%!important;max-width:130px!important;flex-basis:100%!important}
+  .finalist-group .game-portrait>img,
+  .finalist-group .game-portrait>.game-avatar-placeholder,
+  .jury-group .game-portrait>img,
+  .jury-group .game-portrait>.game-avatar-placeholder{width:100px!important;min-width:100px!important;max-width:100px!important;height:100px!important;min-height:100px!important;max-height:100px!important;flex-basis:100px!important}
+}
