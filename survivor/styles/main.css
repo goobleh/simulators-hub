@@ -2263,3 +2263,25 @@ body:has(.game-heading.game-stage-finalists) .jury-group .final-ranking .placeme
 .alliance-card-footer small{font-size:7px!important;letter-spacing:.8px!important;color:#777!important;font-weight:700!important;}
 .alliance-card-footer b{font-size:9px!important;line-height:1.25!important;color:#ccc!important;overflow-wrap:anywhere!important;font-weight:600!important;}
 @media(max-width:700px){.game-alliance-row{grid-template-columns:1fr!important;gap:9px!important;}.game-alliance{padding:11px!important;}}
+
+
+/* FINAL REQUESTED POLISH — keep Events like Confessionals, and make FTC jurors smaller finalist-style tiles. */
+.game-events-panel .game-panel-head h2.game-subtitle,
+.game-events-panel .game-panel-head h2{font-size:14px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:#f5f5f5!important;-webkit-text-fill-color:#f5f5f5!important;padding:0!important;line-height:normal!important;background:none!important;}
+.game-events-panel .game-panel-head{align-items:center!important;padding:0!important;margin-bottom:13px!important;}
+body:has(.game-heading.game-stage-finalists) .finalist-group{margin-bottom:5px!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group{margin-top:0!important;margin-bottom:16px!important;padding:9px!important;background:rgba(185,165,255,.012)!important;border:1px solid rgba(185,165,255,.025)!important;box-shadow:none!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important;justify-content:flex-start!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;width:clamp(72px,9vw,104px)!important;min-width:clamp(72px,9vw,104px)!important;max-width:104px!important;flex:0 0 clamp(72px,9vw,104px)!important;padding:7px!important;background:rgba(0,0,0,.12)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:8px!important;box-shadow:none!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>img,
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait>.game-avatar-placeholder{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:5px!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait strong{display:block!important;width:100%!important;font-size:10px!important;line-height:1.15!important;text-align:center!important;color:#eee!important;}
+body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait small{display:none!important;}
+@media(max-width:600px){body:has(.game-heading.game-stage-finalists) .jury-group .game-portrait{width:72px!important;min-width:72px!important;max-width:72px!important;flex-basis:72px!important;}}
+
+/* Finale status cells use the same table-cell geometry as every other alliance-history cell. */
+.final-alliance-history .alliance-history-table td.history-finale{padding:8px 7px!important;border:0!important;border-bottom:1px solid #303030!important;border-radius:0!important;text-align:left!important;vertical-align:top!important;font-size:10px!important;line-height:normal!important;min-width:64px!important;width:64px!important;max-width:64px!important;height:auto!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-guest{background:#191919!important;color:#aaa!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-jury{background:rgba(185,165,255,.14)!important;color:#d0c7ff!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-finalist{background:#b8865a!important;color:#21160e!important;}
+.final-alliance-history .alliance-history-table td.history-finale.history-winner{background:#c7a84b!important;color:#211a08!important;}
