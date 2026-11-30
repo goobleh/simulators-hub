@@ -1929,3 +1929,15 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 }
 .contestant-overview-panel .game-portrait{overflow:visible!important;}
 
+
+
+/* TRIBE EVENTS ONLY: confessional portraits match jury-questioning icon size (28px). */
+.game-tribe-panel:has(.game-events-panel) + .game-panel .confessional-person>img,
+.game-tribe-panel:has(.game-events-panel) + .game-panel .confessional-person>.cast-portrait,
+.game-tribe-panel:has(.game-events-panel) + .game-panel .confessional-person>.game-avatar-placeholder{
+  display:block!important;width:28px!important;min-width:28px!important;max-width:28px!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  flex:0 0 28px!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+}
+.game-tribe-panel:has(.game-events-panel) + .game-panel .confessional-person{gap:6px!important;}
