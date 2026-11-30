@@ -1663,3 +1663,31 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
   border-radius:50%!important;
 }
+
+
+/* All contestant portrait captions: make archetypes easier to distinguish from names. */
+.game-portrait{gap:2px!important}
+.game-portrait>strong{font-size:12px!important;line-height:1.25!important}
+.game-portrait>small{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  margin-top:0!important;color:#aaa!important;-webkit-text-fill-color:#aaa!important;
+  font-size:10px!important;line-height:1.3!important;text-align:center!important;
+}
+
+/* Tribe overview alliance footer: one centred line with separators between each metric. */
+.game-stage-tribes .game-alliance-details{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:9px!important;
+  width:100%!important;margin-top:12px!important;text-align:center!important;
+  white-space:nowrap!important;overflow-x:auto!important;
+}
+.game-stage-tribes .game-alliance-details>span{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  width:auto!important;margin:0!important;text-align:center!important;white-space:nowrap!important;
+}
+.game-stage-tribes .game-alliance-details .alliance-detail-separator{
+  color:#777!important;font-size:12px!important;
+}
+.game-stage-tribes .game-alliance-details .game-alliance-enemies{
+  color:#b88c8c!important;margin:0!important;text-align:center!important;
+}
