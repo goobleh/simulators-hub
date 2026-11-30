@@ -1338,3 +1338,19 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   flex:0 0 28px!important;aspect-ratio:1/1!important;
   object-fit:cover!important;object-position:center!important;
 }
+
+
+/* Tribal Council roster: force each contestant portrait to fill its square crop. */
+.tribal-council-roster .game-portrait{
+  width:clamp(90px,12vw,130px)!important;
+  flex:0 0 clamp(90px,12vw,130px)!important;
+}
+.tribal-council-roster .game-portrait>img,
+.tribal-council-roster .game-portrait>.game-avatar-placeholder{
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;aspect-ratio:1/1!important;
+  flex:0 0 auto!important;
+  object-fit:cover!important;object-position:center!important;
+  padding:0!important;margin:0!important;
+}
