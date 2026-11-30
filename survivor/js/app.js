@@ -63,6 +63,7 @@ document.addEventListener("click",e=>{
  const alliancePlayer=e.target.closest("[data-alliance-player]");if(alliancePlayer){const key=alliancePlayer.dataset.alliancePlayer,id=alliancePlayer.dataset.playerId,a=key==="draft"?(state.allianceDraft||(state.allianceDraft={name:"",members:[],strengths:{},leaderId:""})):state.alliances[+key];a.members=a.members||[];const wasMember=a.members.includes(id);a.members=wasMember?a.members.filter(x=>x!==id):[...a.members,id];if(wasMember&&a.leaderId===id)a.leaderId="";a.strengths=a.strengths||{};save();render();return}
  const ra=e.target.closest("[data-remove-alliance]");if(ra){state.alliances.splice(+ra.dataset.removeAlliance,1);render();return}
 });
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const cell=e.target.closest("[data-open-rel]");if(!cell)return;e.preventDefault();openRelationshipMenu(state,cell.dataset.openRel,cell.dataset.relA,cell.dataset.relB,esc,displayName,RELATIONSHIPS)});
 document.addEventListener("change",e=>{
  const el=e.target;
  if(el.dataset.setting){state.settings[el.dataset.setting]=el.value;save();render();return}
