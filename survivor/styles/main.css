@@ -1622,3 +1622,44 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .game-stage-tribes .game-alliance .alliance-portraits .game-portrait .alliance-crown{
   position:absolute!important;right:4px!important;bottom:4px!important;
 }
+
+
+/* Use one shared bottom-right portrait badge treatment for alliance leaders and jurors. */
+.game-portrait.alliance-member .alliance-photo-wrap{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  aspect-ratio:1/1!important;
+  overflow:visible!important;
+}
+.game-portrait.alliance-member .alliance-photo-wrap>.cast-portrait,
+.game-portrait.alliance-member .alliance-photo-wrap>.game-avatar-placeholder{
+  display:block!important;width:100%!important;height:100%!important;
+  aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
+}
+.game-portrait.alliance-member .alliance-photo-wrap .alliance-crown,
+.finalist-vote-image .juror-chip{
+  position:absolute!important;
+  right:-8px!important;bottom:-8px!important;top:auto!important;left:auto!important;
+  width:30px!important;height:30px!important;
+  min-width:30px!important;max-width:30px!important;
+  min-height:30px!important;max-height:30px!important;
+  box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:2px solid #151515!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  background:#151515!important;
+  z-index:5!important;
+}
+.game-portrait.alliance-member .alliance-photo-wrap .alliance-crown{
+  color:#f0d98a!important;
+  font-size:17px!important;line-height:1!important;
+}
+.finalist-vote-image .juror-chip img,
+.finalist-vote-image .juror-chip .game-avatar-placeholder{
+  display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;max-width:none!important;
+  aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;
+  border-radius:50%!important;
+}
