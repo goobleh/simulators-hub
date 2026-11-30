@@ -1301,3 +1301,24 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   padding:0!important;
   overflow:hidden!important;
 }
+
+
+/* Tribe immunity challenge: restore gradient text, archetype labels and full-bleed square portraits. */
+.immunity-winner-panel:not(.individual-immunity-panel) .game-panel-head h2{
+  background-image:var(--tribe-gradient,linear-gradient(135deg,var(--tribe-color,#777),var(--tribe-color,#777)))!important;
+  background-clip:text!important;-webkit-background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.immunity-winner-panel:not(.individual-immunity-panel) .game-portrait>img,
+.immunity-winner-panel:not(.individual-immunity-panel) .game-portrait>.game-avatar-placeholder{
+  display:block!important;
+  width:clamp(90px,12vw,130px)!important;min-width:clamp(90px,12vw,130px)!important;max-width:clamp(90px,12vw,130px)!important;
+  height:clamp(90px,12vw,130px)!important;min-height:clamp(90px,12vw,130px)!important;max-height:clamp(90px,12vw,130px)!important;
+  flex:0 0 clamp(90px,12vw,130px)!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;padding:0!important;
+}
+.immunity-winner-panel:not(.individual-immunity-panel) .game-portrait small{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  color:#aaa!important;-webkit-text-fill-color:#aaa!important;
+  font-size:10px!important;text-align:center!important;margin-top:4px!important;
+}
