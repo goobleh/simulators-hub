@@ -3,7 +3,7 @@ const name=p=>p?.nicknameOn&&p.nickname?.trim()?p.nickname.trim():(p?.name||"").
 const alive=p=>p?.status==="active";
 const tribe=(g,id)=>g.tribes.find(t=>t.id===id)||{id:"",name:"Tribe",color:"#55735a"};
 const players=(g,id)=>g.cast.filter(p=>alive(p)&&p.team===id);
-const avatar=p=>p?.image?'<img src="'+esc(p.image)+'" alt="">':'<span class="game-avatar-placeholder">✦</span>';
+const avatar=p=>p?.image?'<img class="cast-portrait" src="'+esc(p.image)+'" alt="">':'<span class="game-avatar-placeholder">✦</span>';
 const heading=(g,title,desc)=>'<div class="game-brand">'+(g.logo?'<img src="'+esc(g.logo)+'" alt="Season logo">':'')+'<span>'+esc(g.seasonTitle||"Survivor")+'</span></div><div class="game-heading game-stage-' + g.stage + '"><div><div class="eyebrow">EPISODE '+String(g.episode).padStart(2,"0")+'</div><h1>'+title+'</h1><p>'+desc+'</p></div></div>';
 const portrait=(g,p)=>'<div class="game-portrait">'+avatar(p)+'<strong style="color:'+esc(tribe(g,p?.team).color||"inherit")+'">'+esc(name(p))+'</strong><small>'+esc(p?.archetype||"")+'</small></div>';
 const portraitGrid=(g,ps)=>'<div class="game-portrait-grid">'+ps.map(p=>portrait(g,p)).join("")+'</div>';
