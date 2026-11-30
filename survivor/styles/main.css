@@ -1401,3 +1401,26 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   align-items:center!important;margin:0!important;white-space:nowrap!important;
   text-align:left!important;
 }
+
+
+/* Individual immunity winner: square full-bleed portrait and consistent archetype spacing. */
+.individual-immunity-panel .game-portrait{
+  width:clamp(90px,12vw,130px)!important;
+  flex:0 0 clamp(90px,12vw,130px)!important;
+  max-width:130px!important;
+  padding:0!important;
+}
+.individual-immunity-panel .game-portrait>img,
+.individual-immunity-panel .game-portrait>.game-avatar-placeholder{
+  display:block!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;aspect-ratio:1/1!important;
+  flex:0 0 auto!important;object-fit:cover!important;object-position:center!important;
+  padding:0!important;margin:0!important;
+}
+.individual-immunity-panel .game-portrait small{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  color:#aaa!important;-webkit-text-fill-color:#aaa!important;
+  font-size:10px!important;line-height:1.25!important;
+  text-align:center!important;margin-top:4px!important;
+}
