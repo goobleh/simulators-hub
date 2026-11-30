@@ -2236,3 +2236,30 @@ body:has(.game-heading.game-stage-finalists) .jury-group .final-ranking .placeme
 .final-alliance-history .alliance-history-table td.history-finale.history-jury{background:rgba(185,165,255,.14)!important;color:#d0c7ff!important;border:1px solid rgba(185,165,255,.2)!important;}
 .final-alliance-history .alliance-history-table td.history-finale.history-finalist{background:#b8865a!important;color:#21160e!important;}
 .final-alliance-history .alliance-history-table td.history-finale.history-winner{background:#c7a84b!important;color:#211a08!important;}
+
+
+/* ALLIANCE CARDS — rebuilt to match the simulator's restrained, compact panel language. */
+.game-alliance-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important;width:100%!important;margin:12px 0!important;}
+.game-alliance{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:13px!important;background:#151515!important;border:1px solid #303030!important;border-radius:3px!important;border-top:1px solid #303030!important;box-shadow:none!important;}
+.alliance-card-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-width:0!important;padding-bottom:9px!important;border-bottom:1px solid #292929!important;}
+.alliance-card-heading{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}
+.alliance-card-kicker{font-size:7px!important;line-height:1!important;letter-spacing:1.4px!important;color:#777!important;font-weight:700!important;}
+.alliance-card-heading strong{font-size:13px!important;line-height:1.2!important;color:#eee!important;overflow-wrap:anywhere!important;}
+.alliance-card-head .alliance-rename{flex:0 0 auto!important;margin:0!important;padding:5px 8px!important;min-height:0!important;background:#202020!important;border:1px solid #393939!important;border-radius:2px!important;color:#bbb!important;font-size:9px!important;}
+.alliance-card-head .alliance-rename:hover{background:#292929!important;color:#fff!important;}
+.alliance-card-members{display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0!important;}
+.alliance-card-section-label{display:flex!important;justify-content:space-between!important;align-items:center!important;font-size:8px!important;letter-spacing:1px!important;font-weight:700!important;color:#888!important;}
+.alliance-card-section-label span{font-size:9px!important;letter-spacing:0!important;color:#bbb!important;}
+.game-alliance .alliance-portraits{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important;justify-content:stretch!important;}
+.game-alliance .alliance-portraits .game-portrait{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:center!important;justify-items:start!important;column-gap:8px!important;row-gap:2px!important;min-width:0!important;width:100%!important;max-width:none!important;flex:initial!important;padding:6px!important;background:#1b1b1b!important;border:1px solid #2d2d2d!important;border-radius:2px!important;text-align:left!important;}
+.game-alliance .alliance-portraits .game-portrait .alliance-photo-wrap{grid-column:1!important;grid-row:1/3!important;position:relative!important;width:42px!important;height:42px!important;aspect-ratio:1!important;overflow:hidden!important;border-radius:2px!important;}
+.game-alliance .alliance-portraits .game-portrait .alliance-photo-wrap img,.game-alliance .alliance-portraits .game-portrait .alliance-photo-wrap .game-avatar-placeholder{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;}
+.game-alliance .alliance-portraits .game-portrait strong{grid-column:2!important;grid-row:1!important;align-self:end!important;min-width:0!important;font-size:10px!important;line-height:1.1!important;overflow-wrap:anywhere!important;}
+.game-alliance .alliance-portraits .game-portrait small{grid-column:2!important;grid-row:2!important;align-self:start!important;min-width:0!important;font-size:8px!important;line-height:1.1!important;color:#888!important;overflow-wrap:anywhere!important;}
+.game-alliance .alliance-portraits .game-portrait small.alliance-member-strength{display:none!important;}
+.game-alliance .alliance-crown{width:15px!important;height:15px!important;right:1px!important;bottom:1px!important;font-size:9px!important;background:#151515!important;}
+.alliance-card-footer{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:10px!important;margin-top:auto!important;padding-top:9px!important;border-top:1px solid #292929!important;}
+.alliance-card-footer>span{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}
+.alliance-card-footer small{font-size:7px!important;letter-spacing:.8px!important;color:#777!important;font-weight:700!important;}
+.alliance-card-footer b{font-size:9px!important;line-height:1.25!important;color:#ccc!important;overflow-wrap:anywhere!important;font-weight:600!important;}
+@media(max-width:700px){.game-alliance-row{grid-template-columns:1fr!important;gap:9px!important;}.game-alliance{padding:11px!important;}}
