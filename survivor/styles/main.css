@@ -1691,3 +1691,21 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .game-stage-tribes .game-alliance-details .game-alliance-enemies{
   color:#b88c8c!important;margin:0!important;text-align:center!important;
 }
+
+
+/* Challenge key-stat chips use the same palette as the cast creation stat sliders. */
+.challenge-stats i{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:6px 10px!important;
+  border:1px solid color-mix(in srgb,var(--challenge-stat-colour) 65%,#202020)!important;
+  border-radius:4px!important;
+  background:color-mix(in srgb,var(--challenge-stat-colour) 17%,#101010)!important;
+  color:var(--challenge-stat-colour)!important;
+  -webkit-text-fill-color:var(--challenge-stat-colour)!important;
+  font-size:10px!important;
+  font-style:normal!important;
+  font-weight:700!important;
+  letter-spacing:.35px!important;
+}
