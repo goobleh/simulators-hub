@@ -1839,3 +1839,66 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   color:#fff!important;
 }
 
+/* RELATIONSHIP MATRIX: restore row-label column and keep the compact grid in view. */
+.relationship-matrix-card{padding:8px!important;margin:0 0 10px!important;}
+.relationship-matrix-card .section-head{margin:0 0 5px!important;padding:0!important;}
+.relationship-matrix-card .section-head h2{font-size:13px!important;margin:0!important;}
+.relationship-legend.compact{display:flex!important;gap:7px!important;justify-content:center!important;flex-wrap:wrap!important;margin:3px 0 7px!important;font-size:9px!important;}
+.relationship-legend.compact>span{display:inline-flex!important;align-items:center!important;gap:3px!important;}
+.relationship-legend.compact .legend-dot{width:7px!important;height:7px!important;min-width:7px!important;}
+.relationship-matrix-fit{width:100%!important;max-width:100%!important;overflow:visible!important;}
+.relationship-table{
+  width:100%!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:separate!important;border-spacing:1px!important;
+  margin:0!important;
+}
+.relationship-table .matrix-corner-cell,
+.relationship-table tbody .matrix-axis-cell{
+  width:clamp(48px,8vw,82px)!important;
+  min-width:clamp(48px,8vw,82px)!important;
+  max-width:clamp(48px,8vw,82px)!important;
+  padding:2px!important;
+  height:auto!important;
+  font-size:8px!important;line-height:1.05!important;
+  position:sticky!important;left:0!important;z-index:3!important;
+  background:#101010!important;
+}
+.relationship-table thead .matrix-axis-cell{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  height:34px!important;padding:2px!important;
+  position:sticky!important;top:0!important;z-index:2!important;
+  background:#101010!important;
+}
+.relationship-table thead .matrix-corner-cell{left:0!important;top:0!important;z-index:4!important;}
+.relationship-table .matrix-player-label{
+  display:block!important;width:100%!important;min-width:0!important;
+  overflow:hidden!important;text-align:center!important;
+}
+.relationship-table .matrix-axis-cell .matrix-avatar{display:none!important;}
+.relationship-table .matrix-axis-cell .matrix-player-label span{
+  display:block!important;width:100%!important;
+  font-size:8px!important;line-height:1.05!important;
+  font-weight:600!important;overflow-wrap:anywhere!important;
+  white-space:normal!important;text-align:center!important;
+}
+.relationship-table .relationship-cell,
+.relationship-table .diagonal-cell{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  height:clamp(20px,2.1vw,27px)!important;
+  padding:1px!important;font-size:9px!important;line-height:1!important;
+  text-align:center!important;vertical-align:middle!important;
+  border-radius:2px!important;
+}
+.relationship-table .diagonal-cell{background:#151515!important;color:#555!important;}
+.relationship-table tbody .matrix-axis-cell .matrix-player-label span{font-size:8px!important;}
+@media(max-width:700px){
+  .relationship-matrix-card{padding:4px!important;}
+  .relationship-table .matrix-corner-cell,.relationship-table tbody .matrix-axis-cell{
+    width:48px!important;min-width:48px!important;max-width:48px!important;
+  }
+  .relationship-table thead .matrix-axis-cell{height:28px!important;}
+  .relationship-table .relationship-cell,.relationship-table .diagonal-cell{
+    height:20px!important;font-size:8px!important;
+  }
+}
+
