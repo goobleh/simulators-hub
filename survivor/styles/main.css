@@ -2006,3 +2006,19 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
 .game-stage-finalists .finalist-group .game-portrait strong{font-size:13px!important;line-height:1.25!important}
 .game-stage-finalists .jury-group .game-portrait strong{font-size:10px!important;line-height:1.2!important}
 .game-stage-finalists .finalist-group .game-portrait small,.game-stage-finalists .jury-group .game-portrait small{font-size:8px!important}
+
+
+/* ALLIANCE HISTORY: blended milestone gradients and robust one-cell-per-episode rows. */
+.final-alliance-history .alliance-history-table .history-cell.history-joined-immune{
+  background:linear-gradient(135deg,#574487 0%,#315f89 100%)!important;color:#f0eaff!important;
+}
+.final-alliance-history .alliance-history-table .history-cell.history-joined-eliminated{
+  background:linear-gradient(135deg,#574487 0%,#783b45 100%)!important;color:#fff0f1!important;
+}
+.final-alliance-history .alliance-history-table .history-cell.history-immune-eliminated{
+  background:linear-gradient(135deg,#315f89 0%,#783b45 100%)!important;color:#fff!important;
+}
+.final-alliance-history .alliance-history-table .history-cell.history-skip{
+  background:transparent!important;border:0!important;padding:0!important;min-width:0!important;
+}
+.final-alliance-history .alliance-history-table td.history-cell{min-width:34px!important;text-align:center!important;vertical-align:middle!important;}
