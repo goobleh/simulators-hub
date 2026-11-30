@@ -14,7 +14,7 @@ function prepare(s){
  if(!g.merged&&g.cast.filter(alive).length<=g.mergeAt){g.merged=true;const t=s.teams[+s.settings.tribes];g.tribes=[{id:"merge",name:t?.name||"Merge Tribe",color:t?.color1||t?.color||"#a18b53",color1:t?.color1||t?.color||"#a18b53",color2:t?.color2||"#303030",gradient:!!t?.gradient}];g.cast.filter(alive).forEach(p=>p.team="merge")}
  g.stage="contestants";g.challenge=null;g.eventTribes=activeTribes(g).map(t=>({tribeId:t.id,events:[],confessionals:[]}));g.eventIndex=0;g.losers=[];g.tribalIndex=0;g.tribal=null;
 }
-const rel=(s,a,b)=>({"Best friends":3,"Close allies":2,"Friendly":1,"Distant":-1,"Rivals":-2,"Enemies":-3}[s.relationships[[a.id,b.id].sort().join("|")]]||0);
+const rel=(s,a,b)=>({"Ride or die":3,"Close friend":2,"Friend":1,"Trust":1,"Neutral":0,"Distrust":-1,"Enemies":-3}[s.relationships[[a.id,b.id].sort().join("|")]]??0);
 const allianceLoyalty=(a,id)=>Math.max(0,Math.min(100,Number((a.loyalty||{})[id]??65)));
 function allianceRelAverage(s,p,members){const others=members.filter(id=>id!==p.id).map(id=>s.game.cast.find(q=>q.id===id)).filter(Boolean);return others.length?others.reduce((sum,q)=>sum+rel(s,p,q),0)/others.length:0}
 function enforceRivalDisjointness(g){const byId=new Map(g.alliances.map(a=>[a.id,a]));g.alliances.forEach(a=>{a.enemyAllianceIds=(a.enemyAllianceIds||[]).filter(id=>{const rival=byId.get(id);if(!rival||rival===a||rival.status==="Dissolved"||rival.status==="Disbanded")return false;const shared=(a.members||[]).some(pid=>(rival.members||[]).includes(pid));if(shared){rival.enemyAllianceIds=(rival.enemyAllianceIds||[]).filter(x=>x!==a.id);return false;}return true;});});}
@@ -48,7 +48,7 @@ const eventTypes=[
 export function generateEvents(s,tribeId){
  const g=s.game,ps=playersOnTribe(g,tribeId),entry=g.eventTribes.find(x=>x.tribeId===tribeId);if(!entry||entry.events.length)return;
  const count=Math.min(3,Math.max(1,Math.ceil(ps.length/5)));
- for(let i=0;i<count;i++){const e=pick(eventTypes),p=pick(ps),q=pick(ps.filter(x=>x.id!==p.id));entry.events.push({category:e[0],title:e[1],description:e[2],actor:p.id});if(e[3]==="rel"&&q){const key=[p.id,q.id].sort().join("|"),order=["Enemies","Rivals","Distant","Neutral","Friendly","Close allies","Best friends"],idx=order.indexOf(s.relationships[key]||"Neutral");s.relationships[key]=order[Math.max(0,Math.min(6,idx+e[4]))]}else{const ix={social:3,intuition:6,strategy:2,endurance:1}[e[3]];if(ix!==undefined)p.stats[ix]=Math.max(1,Math.min(10,(+p.stats[ix]||5)+e[4]))}}
+ for(let i=0;i<count;i++){const e=pick(eventTypes),p=pick(ps),q=pick(ps.filter(x=>x.id!==p.id));entry.events.push({category:e[0],title:e[1],description:e[2],actor:p.id});if(e[3]==="rel"&&q){const key=[p.id,q.id].sort().join("|"),order=["Enemies","Distrust","Neutral","Trust","Friend","Close friend","Ride or die"],idx=order.indexOf(s.relationships[key]||"Neutral");s.relationships[key]=order[Math.max(0,Math.min(6,idx+e[4]))]}else{const ix={social:3,intuition:6,strategy:2,endurance:1}[e[3]];if(ix!==undefined)p.stats[ix]=Math.max(1,Math.min(10,(+p.stats[ix]||5)+e[4]))}}
  if(ps.length>=3&&Math.random()<.38){
   // Alliances are formed through trust, strategic compatibility and shared positioning—not a random membership roll.
   const existing=g.alliances.filter(a=>a.status!=="Dissolved"&&a.status!=="Disbanded"&&(a.members||[]).filter(id=>ps.some(p=>p.id===id)).length>=2);
@@ -130,7 +130,7 @@ function beginFinale(s){
  g.juryVotes=g.jury.map(j=>{
   const scores=g.finalists.map(f=>{
    const relation=s.relationships[[j.id,f.id].sort().join("|")];
-   const relScore={"Best friends":10,"Close allies":7,"Friendly":4,"Distant":-2,"Rivals":-6,"Enemies":-10}[relation]||0;
+   const relScore={"Ride or die":10,"Close friend":7,"Friend":4,"Trust":4,"Neutral":0,"Distrust":-2,"Enemies":-10}[relation]||0;
    const alliance=g.alliances.filter(a=>(a.members||[]).includes(j.id)&&(a.members||[]).includes(f.id)&&a.status!=="Dissolved"&&a.status!=="Disbanded").length*4;
    return {id:f.id,score:finaleScore(f)*.45+alliance+relScore+Math.random()*18};
   });
