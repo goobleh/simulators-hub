@@ -1477,3 +1477,75 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   flex:0 0 28px!important;aspect-ratio:1/1!important;
   object-fit:cover!important;object-position:center!important;
 }
+
+
+/* RELATIONSHIP MATRIX AXES: the row labels and column headers share one identical cell theme. */
+.relationship-table{border-collapse:separate!important;border-spacing:3px!important;table-layout:fixed!important;}
+.relationship-table .matrix-corner-cell,
+.relationship-table .matrix-axis-cell{
+  box-sizing:border-box!important;
+  background:#0b0b0b!important;
+  color:#b9b9b9!important;
+  border:1px solid #292929!important;
+  border-radius:7px!important;
+  padding:7px!important;
+  vertical-align:middle!important;
+  text-align:center!important;
+  font:inherit!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+}
+.relationship-table .matrix-corner-cell{
+  width:132px!important;min-width:132px!important;max-width:132px!important;
+}
+.relationship-table .matrix-axis-cell{
+  width:132px!important;min-width:132px!important;max-width:132px!important;
+  height:76px!important;
+}
+.relationship-table thead .matrix-axis-cell .matrix-player-label,
+.relationship-table tbody .matrix-axis-cell .matrix-player-label{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:5px!important;width:100%!important;min-width:0!important;
+  overflow:hidden!important;text-align:center!important;
+}
+.relationship-table .matrix-axis-cell .matrix-avatar{
+  display:block!important;flex:0 0 36px!important;
+  width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;
+  aspect-ratio:1/1!important;object-fit:cover!important;
+  object-position:center!important;border-radius:6px!important;
+  padding:0!important;margin:0!important;
+}
+.relationship-table .matrix-axis-cell .matrix-player-label span{
+  display:block!important;width:100%!important;min-width:0!important;
+  overflow-wrap:anywhere!important;white-space:normal!important;
+}
+.relationship-table .relationship-cell,
+.relationship-table .diagonal-cell{
+  box-sizing:border-box!important;
+  width:48px!important;min-width:48px!important;height:48px!important;
+  text-align:center!important;vertical-align:middle!important;
+}
+
+/* Every simulator cast portrait uses a square crop; preserve each layout's own intended size. */
+.cast-portrait{
+  display:block!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  flex-shrink:0!important;
+}
+.game-portrait>.cast-portrait,
+.alliance-photo-wrap>.cast-portrait{
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+}
+.game-player>.cast-portrait{
+  width:32px!important;height:32px!important;
+  min-width:32px!important;min-height:32px!important;
+  max-width:32px!important;max-height:32px!important;
+  flex:0 0 32px!important;
+}
