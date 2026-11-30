@@ -1795,3 +1795,47 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   .jury-group .game-portrait>img,
   .jury-group .game-portrait>.game-avatar-placeholder{width:100px!important;min-width:100px!important;max-width:100px!important;height:100px!important;min-height:100px!important;max-height:100px!important;flex-basis:100px!important}
 }
+
+/* FINAL RANKINGS alliance tables: rounded portraits, names directly beneath, fully centred player column. */
+.final-alliance-history .alliance-history-table .history-player-cell{
+  text-align:center!important;
+  vertical-align:middle!important;
+  padding:8px 6px!important;
+}
+.final-alliance-history .alliance-history-table .history-player-cell>img,
+.final-alliance-history .alliance-history-table .history-player-cell>.game-avatar-placeholder{
+  display:block!important;
+  width:34px!important;height:34px!important;
+  min-width:34px!important;max-width:34px!important;
+  min-height:34px!important;max-height:34px!important;
+  margin:0 auto 5px!important;
+  border-radius:50%!important;
+  object-fit:cover!important;object-position:center!important;
+}
+.final-alliance-history .alliance-history-table .history-player-cell>span{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.2!important;
+}
+.final-alliance-history .alliance-history-table .history-player-cell{
+  min-width:112px!important;width:112px!important;max-width:112px!important;
+}
+
+/* Every two-status alliance milestone uses a clear two-colour diagonal split. */
+.final-alliance-history .alliance-history-table .history-cell.history-joined-immune{
+  background:linear-gradient(135deg,#574487 0 50%,#315f89 50% 100%)!important;
+  color:#f0eaff!important;
+}
+.final-alliance-history .alliance-history-table .history-cell.history-joined-eliminated{
+  background:linear-gradient(135deg,#574487 0 50%,#783b45 50% 100%)!important;
+  color:#fff0f1!important;
+}
+.final-alliance-history .alliance-history-table .history-cell.history-immune-eliminated{
+  background:linear-gradient(135deg,#315f89 0 50%,#783b45 50% 100%)!important;
+  color:#fff!important;
+}
+
