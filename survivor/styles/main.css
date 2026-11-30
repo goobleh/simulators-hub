@@ -1322,3 +1322,19 @@ img[src], .avatar img, .matrix-avatar, .team-player img, .team-preview-roster im
   color:#aaa!important;-webkit-text-fill-color:#aaa!important;
   font-size:10px!important;text-align:center!important;margin-top:4px!important;
 }
+
+
+/* Tribe events confessionals: keep portraits compact inside the castaway table cell.
+   Overrides the universal 100% avatar sizing rule. */
+.game-events-panel~.game-panel .game-table .confessional-person{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:auto!important;min-width:0!important;overflow:visible!important;
+}
+.game-events-panel~.game-panel .game-table .confessional-person img,
+.game-events-panel~.game-panel .game-table .confessional-person .game-avatar-placeholder{
+  display:block!important;
+  width:28px!important;min-width:28px!important;max-width:28px!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  flex:0 0 28px!important;aspect-ratio:1/1!important;
+  object-fit:cover!important;object-position:center!important;
+}
