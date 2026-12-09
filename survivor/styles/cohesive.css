@@ -1,0 +1,178 @@
+/* Shared visual system: restrained charcoal surfaces, soft green accent, consistent type and spacing. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Crimson+Pro:wght@500;600;700&display=swap');
+
+:root{
+  --ui-bg:#090d0a;
+  --ui-surface:#101612;
+  --ui-surface-raised:#141c16;
+  --ui-surface-soft:rgba(15,23,17,.88);
+  --ui-border:#2b382e;
+  --ui-border-soft:rgba(151,174,155,.14);
+  --ui-text:#edf2ed;
+  --ui-muted:#9aa79c;
+  --ui-subtle:#6f7d72;
+  --ui-accent:#83b891;
+  --ui-accent-strong:#a1cdaa;
+  --ui-accent-wash:rgba(131,184,145,.11);
+  --ui-radius:8px;
+  color-scheme:dark;
+}
+html{background:var(--ui-bg)}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ui-text);
+  background:radial-gradient(ellipse 76% 42% at 50% 0%,rgba(48,91,57,.30),rgba(18,35,22,.13) 48%,transparent 82%),var(--ui-bg);
+  font-size:13px;
+  line-height:1.55;
+}
+h1,h2,h3,h4{font-family:"Crimson Pro",Georgia,serif;font-weight:600;letter-spacing:-.015em}
+button,input,select,textarea{font-family:inherit}
+::selection{background:rgba(131,184,145,.28);color:#fff}
+
+/* Shared navigation and page frame */
+.topbar{
+  background:rgba(8,13,9,.88);
+  border-bottom:1px solid var(--ui-border-soft);
+  backdrop-filter:blur(14px);
+}
+.back-link{color:#91a095;transition:color .16s ease}
+.back-link:hover{color:var(--ui-accent-strong)}
+.brand{letter-spacing:1.45px}
+.brand span{color:#829086}
+.save-state{color:#829086}
+.main-content{max-width:1120px;padding-top:46px}
+.eyebrow{color:#91a394;font-size:9px;letter-spacing:1.55px}
+.page-heading h1,.game-heading h1{font-family:"Crimson Pro",Georgia,serif;font-weight:600;letter-spacing:-.5px}
+.page-heading p,.game-heading p{color:var(--ui-muted)}
+.section{border-top-color:var(--ui-border-soft)}
+.section-head h2,.game-panel-head h2{font-family:Inter,sans-serif;font-weight:650;letter-spacing:-.2px}
+.section-head p{color:var(--ui-subtle)}
+
+/* Buttons, controls and inputs */
+.btn{
+  border:1px solid #3a4a3d;
+  background:#141c16;
+  color:#dce7de;
+  border-radius:5px;
+  font-weight:650;
+  letter-spacing:.055em;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+.btn:hover{background:#1c2920;border-color:#58745e;color:#fff}
+.btn.primary{
+  background:var(--ui-accent);
+  border-color:var(--ui-accent);
+  color:#09120b;
+}
+.btn.primary:hover{background:#9acba5;border-color:#9acba5}
+.btn.subtle{background:transparent;border-color:var(--ui-border);color:#aab6ac}
+.btn.danger{background:rgba(111,48,43,.14);border-color:#65413d;color:#d9aaa3}
+.btn:focus-visible,.nav-item:focus-visible,.back-link:focus-visible{outline:2px solid var(--ui-accent-strong);outline-offset:3px}
+.field label,.field-label{color:#aab7ac;letter-spacing:.75px}
+.field input,.field select,.field textarea,.inline-input{
+  background:#090f0b;
+  border:1px solid #334137;
+  border-radius:5px;
+  color:#edf3ee;
+  transition:border-color .16s ease,background .16s ease;
+}
+.field input:hover,.field select:hover,.field textarea:hover,.inline-input:hover{border-color:#46594a}
+.field input:focus,.field select:focus,.field textarea:focus,.inline-input:focus{
+  border-color:var(--ui-accent);
+  box-shadow:0 0 0 3px rgba(131,184,145,.09);
+}
+.field input::placeholder,.field textarea::placeholder{color:#647267}
+.hint,.inline-note{color:#819086}
+.check-row{color:#c5d0c7}
+input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
+
+/* Setup screen: identity, format, events and cast cards share one surface language */
+.setup-grid{gap:16px}
+.setup-card,.player-card,.team-card,.alliance-card,.archetype-card,.episode-card,.game-panel,.game-tribe-panel{
+  background:linear-gradient(145deg,rgba(17,25,19,.96),rgba(10,15,11,.96));
+  border:1px solid var(--ui-border);
+  border-radius:var(--ui-radius);
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.setup-card{padding:21px}
+.setup-card .section-head h2{font-size:17px}
+.setup-card .section-head p{color:#89998d}
+.setup-format .range-field{background:rgba(6,12,8,.58);border-color:#2d3c30;border-radius:6px}
+.range-line input[type=range]{accent-color:var(--ui-accent)}
+.range-value{color:#dce9de}
+.setup-logo-field .logo-preview{border-color:#3a4c3d;border-radius:6px;background:linear-gradient(145deg,rgba(31,51,35,.45),rgba(7,12,8,.9))}
+.event-option{border-color:#304033;border-radius:6px;background:#111a13;transition:background .16s ease,border-color .16s ease}
+.event-option:hover{border-color:#55745c;background:#17231a}
+.event-option:has(input:checked){border-color:#78aa83;background:#1a2b1e}
+.event-option-number{border-color:#405645;color:#a9c9ae;border-radius:5px}
+.event-option-copy strong{color:#e5eee6}
+.event-option-copy small{color:#94a397}
+.event-option-meta{border-top-color:rgba(150,180,154,.14)}
+.event-option-meta>span{color:#87988b}
+.event-option:has(input:checked) .event-option-meta i{background:var(--ui-accent);border-color:var(--ui-accent)}
+.setup-continue{margin-top:19px}
+
+/* Cast, tribe and relationship setup */
+.player-card,.team-card,.alliance-card,.archetype-card{padding:16px}
+.player-card:hover,.team-card:hover,.alliance-card:hover,.archetype-card:hover{border-color:#405844}
+.avatar,.logo-preview,.team-icon{border-color:#3b4a3e}
+.mini-stat{background:#111a13;border-color:#2c3d30;border-radius:5px}
+.mini-stat span{color:#9aab9d}
+.stats-heading span,.team-roster>strong{color:#9bc6a3}
+.stat-slider{background:#101812;border-color:#2b3b2f;border-radius:5px}
+.stat-slider>span{color:#b8c6bb}
+.team-roster{border-top-color:#2b3b2f}
+.team-player,.alliance-player-box{background:#101812;border-color:#2b3b2f}
+.alliance-player-box.selected,.alliance-player.selected{background:#1a2b1e;border-color:var(--ui-accent)}
+.relationship-matrix,.relationship-matrix-card{background:#0e1510;border-color:var(--ui-border);border-radius:8px}
+.relationship-table th{background:#121b14;color:#a8b6aa}
+.relationship-table td:first-child{background:#101711;color:#e0e9e1}
+.relationship-cell:hover{outline-color:#c7e0cb}
+.relationship-legend{color:#9aa89c}
+.empty-state,.locked{border-color:#344238;color:#89988d;background:rgba(8,14,10,.55);border-radius:6px}
+
+/* In-season experience: keep all episode stages on the same visual system */
+.game-heading{margin-top:4px;margin-bottom:24px}
+.game-heading h1{font-size:32px}
+.game-heading p{font-size:12px;color:#9aa89c}
+.game-live{color:#b2d5b9;border-color:#405d46;background:#142319;border-radius:5px}
+.game-panel,.game-tribe-panel{padding:19px;margin-bottom:15px}
+.game-panel-head{margin-bottom:15px}
+.game-panel-head h2{font-size:14px;color:#e8eee9}
+.game-panel-head>span{color:#91a194}
+.game-player,.game-event,.game-plan,.final-answer,.final-speech,.revealed-vote,.game-vote-record{
+  background:#111a13;
+  border-color:#2d3c30;
+  border-radius:6px;
+}
+.game-empty{color:#89988d}
+.game-table,.game-voting-record{border-color:#2d3c30}
+.game-table th{background:#141d16;color:#9eaea1}
+.game-table td,.game-table th{border-color:#2a382d}
+.game-footer{border-top-color:var(--ui-border-soft)}
+.game-tribe-tabs span{border-color:#344438;background:#101812;color:#9eada1}
+.game-tribe-tabs span.active{border-color:var(--ui-accent);background:#1b2d20;color:#e7f1e8}
+.game-alliance{background:#111a13;border-color:#304034;border-radius:7px}
+.alliance-card-head,.alliance-card-footer{border-color:#2b3a2e}
+.alliance-card-heading strong{color:#e4ece5}
+.alliance-card-footer small{color:#859589}
+.game-portrait{color:#e5ece6}
+.game-portrait strong{color:#edf2ed}
+.game-portrait small{color:#8c9b8f}
+.challenge-panel{background:linear-gradient(145deg,rgba(20,34,23,.96),rgba(10,15,11,.97))}
+.challenge-panel h2{font-family:"Crimson Pro",Georgia,serif;font-size:25px}
+.challenge-stats i{border-radius:4px}
+.vote-reveal{background:linear-gradient(145deg,rgba(18,27,20,.98),rgba(9,14,10,.98))}
+.vote-target,.game-vote-person{color:#e5ece6}
+.winner-panel{border-color:#55775c;background:linear-gradient(145deg,rgba(29,53,34,.7),rgba(10,16,11,.98))}
+.winner-panel h2{font-family:"Crimson Pro",Georgia,serif;font-size:32px}
+.winner-votes{color:#b5d8bc}
+.final-alliance-history{border-color:#2e3e32;background:#101812;border-radius:6px}
+.final-alliance-history>summary{color:#e0e9e1}
+.final-alliance-history .alliance-history-table th{background:#141e16;color:#a9b8ac}
+.final-alliance-history .alliance-history-table td{border-color:#2b392e}
+@media(max-width:700px){
+  .main-content{padding:30px 18px 54px}
+  .setup-card,.game-panel,.game-tribe-panel{padding:15px}
+  .game-heading h1{font-size:27px}
+}
