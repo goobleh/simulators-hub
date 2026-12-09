@@ -176,3 +176,137 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ui-accent)}
   .setup-card,.game-panel,.game-tribe-panel{padding:15px}
   .game-heading h1{font-size:27px}
 }
+
+
+/* Flat, minimal pass: black and white first, with colour reserved for game data. */
+:root{
+  --ui-bg:#080808;
+  --ui-surface:#101010;
+  --ui-surface-raised:#171717;
+  --ui-surface-soft:#111;
+  --ui-border:#303030;
+  --ui-border-soft:#252525;
+  --ui-text:#f2f2f2;
+  --ui-muted:#999;
+  --ui-subtle:#707070;
+  --ui-accent:#dedede;
+  --ui-accent-strong:#fff;
+  --ui-accent-wash:rgba(255,255,255,.06);
+  --ui-radius:0px;
+}
+html,body{background:#080808!important;color:#f2f2f2}
+body{background:#080808!important;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5}
+h1,h2,h3,h4{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.35px}
+.topbar{background:#080808!important;border-bottom:1px solid #292929;backdrop-filter:none}
+.back-link,.brand,.brand span,.save-state{color:#aaa}
+.back-link:hover{color:#fff}
+.main-content{max-width:1040px;padding-top:34px}
+.page-heading{margin-bottom:24px}
+.page-heading h1,.game-heading h1{font-family:Arial,Helvetica,sans-serif;font-size:27px;font-weight:600;letter-spacing:-.8px}
+.page-heading p,.game-heading p{color:#858585}
+.eyebrow{color:#858585}
+.section{border-top:1px solid #292929}
+.section-head h2,.game-panel-head h2{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:600}
+.section-head p{color:#777}
+
+/* Flat controls */
+.btn,.btn.primary,.btn.subtle,.btn.danger{
+  border:1px solid #444;
+  border-radius:0;
+  box-shadow:none;
+  background:#151515;
+  color:#eee;
+  letter-spacing:.45px;
+  text-transform:none;
+}
+.btn:hover,.btn.primary:hover,.btn.subtle:hover{background:#252525;border-color:#777;color:#fff}
+.btn.primary{background:#eee;border-color:#eee;color:#080808}
+.btn.primary:hover{background:#ccc;border-color:#ccc;color:#080808}
+.btn.danger{color:#ccc;border-color:#555}
+.field input,.field select,.field textarea,.inline-input{
+  background:#0c0c0c;border:1px solid #333;border-radius:0;color:#eee;box-shadow:none
+}
+.field input:focus,.field select:focus,.field textarea:focus,.inline-input:focus{
+  border-color:#aaa;box-shadow:none
+}
+input[type=checkbox],input[type=radio],.range-line input[type=range]{accent-color:#eee}
+
+/* Main setup screen: plain sections, fewer visual layers. */
+.setup-grid{display:block;gap:0}
+.setup-card{
+  margin:0 0 18px;padding:18px 0;
+  background:transparent!important;
+  border:0;border-top:1px solid #303030;border-radius:0;
+  box-shadow:none;
+}
+.setup-card .section-head{margin-bottom:14px}
+.setup-card .section-head p{display:none}
+.setup-card .section-head h2{font-size:14px}
+.setup-identity-fields,.setup-format-fields{gap:14px 18px}
+.setup-logo-field .logo-preview{width:120px;height:76px;margin-top:8px;background:#111;border:1px solid #333;border-radius:0}
+.setup-format .range-field{background:transparent;border:0;border-bottom:1px solid #292929;border-radius:0;padding:8px 0}
+.range-value{color:#eee}
+.event-options{display:grid;gap:0}
+.event-option{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 0;background:transparent;border:0;border-bottom:1px solid #292929;border-radius:0
+}
+.event-option:hover,.event-option:has(input:checked){background:transparent;border-color:#555}
+.event-option-number{display:none}
+.event-option-copy strong{font-size:12px;font-weight:500}
+.event-option-copy small,.event-option-meta{display:none}
+.event-option-main{display:flex;align-items:center;gap:10px}
+.event-option:has(input:checked) .event-option-copy strong{color:#fff}
+.setup-continue{margin-top:16px}
+
+/* Other builder pages use the same simple, flat card treatment. */
+.player-card,.team-card,.alliance-card,.archetype-card,.episode-card,.game-panel,.game-tribe-panel,
+.relationship-matrix,.relationship-matrix-card{
+  background:#101010!important;border:1px solid #303030;border-radius:0;box-shadow:none
+}
+.player-card,.team-card,.alliance-card,.archetype-card{padding:14px}
+.player-card:hover,.team-card:hover,.alliance-card:hover,.archetype-card:hover{border-color:#666}
+.avatar,.logo-preview,.team-icon{border-radius:0;border-color:#444}
+.avatar{background:#171717}
+.player-preview{gap:10px}
+.player-fields{gap:10px}
+.archetype-stats{border-top:1px solid #303030}
+.stats-heading span{color:#aaa}
+.stat-slider,.mini-stat,.team-player,.alliance-player-box{
+  background:#151515;border:1px solid #303030;border-radius:0
+}
+.stat-slider>span,.mini-stat span{color:#aaa}
+.relationship-matrix,.relationship-matrix-card{background:#101010;border-radius:0}
+.relationship-table th{background:#181818;color:#aaa}
+.relationship-table td:first-child{background:#111;color:#eee}
+.empty-state,.locked{background:transparent;border:1px dashed #444;border-radius:0;color:#888}
+
+/* In-game screens stay restrained; tribe colours and portraits remain meaningful. */
+.game-heading{margin:4px 0 20px}
+.game-heading h1{font-size:26px}
+.game-heading p{font-size:12px}
+.game-live{background:#171717;color:#ddd;border:1px solid #555;border-radius:0}
+.game-panel,.game-tribe-panel{padding:16px;margin-bottom:12px}
+.game-player,.game-event,.game-plan,.final-answer,.final-speech,.revealed-vote,.game-vote-record,
+.game-alliance,.final-alliance-history{
+  background:#151515;border:1px solid #303030;border-radius:0;box-shadow:none
+}
+.game-panel-head{margin-bottom:12px}
+.game-panel-head h2{color:#eee}
+.game-panel-head>span,.game-empty{color:#888}
+.game-table th,.final-alliance-history .alliance-history-table th{background:#181818;color:#aaa}
+.game-table td,.game-table th,.final-alliance-history .alliance-history-table td{border-color:#303030}
+.game-tribe-tabs span{background:#151515;border:1px solid #444;border-radius:0;color:#aaa}
+.game-tribe-tabs span.active{background:#eee;border-color:#eee;color:#080808}
+.challenge-panel,.vote-reveal,.winner-panel{
+  background:#101010!important;border:1px solid #444;border-radius:0
+}
+.challenge-panel h2,.winner-panel h2{font-family:Arial,Helvetica,sans-serif}
+.game-footer{border-top:1px solid #292929}
+.game-footer .btn.primary{min-width:170px}
+@media(max-width:700px){
+  .main-content{padding:26px 16px 48px}
+  .setup-card,.game-panel,.game-tribe-panel{padding:13px 0}
+  .player-card{padding:12px}
+  .game-heading h1,.page-heading h1{font-size:23px}
+}
